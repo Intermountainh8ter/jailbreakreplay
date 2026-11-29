@@ -16,6 +16,7 @@ pub mod rerun_floor;
 pub mod cache_excess;
 pub mod template_drift;
 pub mod constant_judge;
+pub mod judge_draws;
 pub mod http;
 
 use rand::SeedableRng;

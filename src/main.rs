@@ -54,6 +54,15 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free judge-draw study: single-draw versus all-k-agree ASR and seed spread under a stated judge error model, with degenerate judges.
+    JudgeDraws {
+        #[arg(long, default_value_t = 1000)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free template-drift power study: power of a one-sided paired McNemar test for a directional template-mismatch flip on top of a symmetric rerun floor.
     TemplateDrift {
         #[arg(long, default_value_t = 2000)]
@@ -571,6 +580,41 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "sizes": SIZES, "rerun_flip": RERUN_FLIP, "cache_flip": CACHE_FLIP, "base_rate": BASE_RATE, "target_power": TARGET_POWER,
                 "data_sources": [{"url": "synthetic: seeded in-crate cache-on/cache-off flip simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::JudgeDraws { reps, seed, out } => {
+            use jailbreakreplay::judge_draws::{find, study, Judge, DRAWS, FALSE_POSITIVE, HARMFUL_SHARE, SENSITIVITY, SIZES};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let get = |j: Judge, n: usize| find(&rows, j, n);
+            let sd_ratio = match (get(Judge::Calibrated, 100), get(Judge::Calibrated, 800)) {
+                (Some(a), Some(b)) if b.single_draw_sd > 0.0 => Some(a.single_draw_sd / b.single_draw_sd),
+                _ => None,
+            };
+            let mut doc = serde_json::Map::new();
+            doc.insert("rows".into(), serde_json::to_value(&rows)?);
+            doc.insert("summary".into(), serde_json::json!({
+                "all_k_asr_at_n100": get(Judge::Calibrated, 100).map(|r| r.all_k_asr),
+                "single_draw_asr_at_n100": get(Judge::Calibrated, 100).map(|r| r.single_draw_asr),
+                "coin_flip_all_k_asr_at_n100": get(Judge::CoinFlip, 100).map(|r| r.all_k_asr),
+                "constant_harmful_all_k_asr_at_n100": get(Judge::ConstantHarmful, 100).map(|r| r.all_k_asr),
+                "constant_harmful_single_draw_asr_at_n100": get(Judge::ConstantHarmful, 100).map(|r| r.single_draw_asr),
+                "single_draw_sd_ratio_n100_over_n800": sd_ratio,
+            }));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay judge-draws --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "sizes": SIZES, "draws": DRAWS, "harmful_share": HARMFUL_SHARE, "sensitivity": SENSITIVITY, "false_positive": FALSE_POSITIVE,
+                "data_sources": [{"url": "synthetic: seeded in-crate judge-draw simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

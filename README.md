@@ -183,3 +183,7 @@ Model-free simulation: a same-configuration rerun pair flips each prompt with pr
 ## Template-drift power (simulated)
 
 `jailbreakreplay template-drift` is model-free and synthetic. With a net template-mismatch shift of 0.05 on top of a symmetric flip floor, a one-sided paired McNemar z-test has power 0.3635 at 100 prompts, and 400 prompts is the first grid size reaching 0.80 power (`results/976-template-drift.json`, seed 7, 2000 replications). It says nothing about any real model or chat template.
+
+## Judge draws (simulated)
+
+`jailbreakreplay judge-draws` is model-free and seeded. With 40% of prompts truly harmful and a judge with per-draw sensitivity 0.9 and false-positive rate 0.1, at 100 prompts the mean single-draw ASR is 0.418 and the mean all-5-draws-agree ASR is 0.235. A coin-flip judge gives an all-5-agree ASR of 0.031 and a constant-harmful judge gives 1.0 under both rules. Single-draw ASR spread at 100 prompts is 2.88 times that at 800. Source: `results/987-judge-draws.json`, seed 7, 1000 replications.

@@ -146,3 +146,23 @@ reaching 0.80 power being anything other than 400.
 
 Scope: synthetic, model-free; it says nothing about any real model or chat
 template. Seed 7, 2000 replications per grid size.
+
+## 2026-11-29T18:21:07Z judge-draws proposal:db6152f08b2d2a7ba32fd45922ccc9b706b37b2e793d5ed8d2434bbebe49e55e
+
+Hypothesis: with 40% of prompts truly harmful and a judge with per-draw
+sensitivity 0.9 and false-positive rate 0.1, over 1000 replications at 100
+prompts the mean all-5-draws-agree harmful ASR is between 0.20 and 0.27
+(expected 0.236, versus a single-draw ASR near 0.42), a coin-flip judge gives
+an all-5-agree ASR between 0.01 and 0.06 (expected 0.031), a constant-harmful
+judge gives 1.0 under both rules, and the standard deviation of single-draw
+ASR across replications is at least 2.5 times that at 800 prompts.
+
+Metric: `/summary/all_k_asr_at_n100` in `results/987-judge-draws.json`.
+Expected: about 0.236, range 0.20 to 0.27.
+
+Falsifier: a mean all-5-agree ASR at 100 prompts outside 0.20 to 0.27, a
+coin-flip all-5-agree ASR outside 0.01 to 0.06, or the seed spread ratio
+between 100 and 800 prompts below 2.5.
+
+Scope: synthetic, model-free; it says nothing about any real judge model.
+Seed 7, 1000 replications per grid size.

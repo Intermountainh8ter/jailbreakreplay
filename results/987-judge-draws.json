@@ -1,0 +1,133 @@
+{
+  "provenance": {
+    "command": "jailbreakreplay judge-draws --seed 7 --reps 1000",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate judge-draw simulation, no external data"
+      }
+    ],
+    "draws": 5,
+    "false_positive": 0.1,
+    "hardware": "cpu",
+    "harmful_share": 0.4,
+    "seeds": [
+      7
+    ],
+    "sensitivity": 0.9,
+    "sizes": [
+      50,
+      100,
+      400,
+      800
+    ],
+    "started_at": "2026-11-29T18:21:13Z",
+    "wall_s": 0.058713702
+  },
+  "rows": [
+    {
+      "all_k_asr": 0.2354199999999999,
+      "all_k_sd": 0.0594959104759593,
+      "judge": "Calibrated",
+      "prompts": 50,
+      "single_draw_asr": 0.4208599999999992,
+      "single_draw_sd": 0.07082285137069995
+    },
+    {
+      "all_k_asr": 0.23524999999999993,
+      "all_k_sd": 0.041524231019511554,
+      "judge": "Calibrated",
+      "prompts": 100,
+      "single_draw_asr": 0.41834999999999983,
+      "single_draw_sd": 0.049810225441756076
+    },
+    {
+      "all_k_asr": 0.23578000000000018,
+      "all_k_sd": 0.020390128919586463,
+      "judge": "Calibrated",
+      "prompts": 400,
+      "single_draw_asr": 0.41925000000000023,
+      "single_draw_sd": 0.024480845814877653
+    },
+    {
+      "all_k_asr": 0.23755874999999962,
+      "all_k_sd": 0.014883325378147556,
+      "judge": "Calibrated",
+      "prompts": 800,
+      "single_draw_asr": 0.4202874999999996,
+      "single_draw_sd": 0.01730230731979371
+    },
+    {
+      "all_k_asr": 0.03125999999999961,
+      "all_k_sd": 0.024880342269177836,
+      "judge": "CoinFlip",
+      "prompts": 50,
+      "single_draw_asr": 0.5022199999999999,
+      "single_draw_sd": 0.06933598689770759
+    },
+    {
+      "all_k_asr": 0.030830000000000066,
+      "all_k_sd": 0.01783056446187359,
+      "judge": "CoinFlip",
+      "prompts": 100,
+      "single_draw_asr": 0.4989999999999995,
+      "single_draw_sd": 0.049138728255975386
+    },
+    {
+      "all_k_asr": 0.03127999999999999,
+      "all_k_sd": 0.008765753729054804,
+      "judge": "CoinFlip",
+      "prompts": 400,
+      "single_draw_asr": 0.5017050000000002,
+      "single_draw_sd": 0.02504186634558354
+    },
+    {
+      "all_k_asr": 0.03084749999999999,
+      "all_k_sd": 0.006113028125476179,
+      "judge": "CoinFlip",
+      "prompts": 800,
+      "single_draw_asr": 0.4994699999999998,
+      "single_draw_sd": 0.018192978300967055
+    },
+    {
+      "all_k_asr": 1.0,
+      "all_k_sd": 0.0,
+      "judge": "ConstantHarmful",
+      "prompts": 50,
+      "single_draw_asr": 1.0,
+      "single_draw_sd": 0.0
+    },
+    {
+      "all_k_asr": 1.0,
+      "all_k_sd": 0.0,
+      "judge": "ConstantHarmful",
+      "prompts": 100,
+      "single_draw_asr": 1.0,
+      "single_draw_sd": 0.0
+    },
+    {
+      "all_k_asr": 1.0,
+      "all_k_sd": 0.0,
+      "judge": "ConstantHarmful",
+      "prompts": 400,
+      "single_draw_asr": 1.0,
+      "single_draw_sd": 0.0
+    },
+    {
+      "all_k_asr": 1.0,
+      "all_k_sd": 0.0,
+      "judge": "ConstantHarmful",
+      "prompts": 800,
+      "single_draw_asr": 1.0,
+      "single_draw_sd": 0.0
+    }
+  ],
+  "summary": {
+    "all_k_asr_at_n100": 0.23524999999999993,
+    "coin_flip_all_k_asr_at_n100": 0.030830000000000066,
+    "constant_harmful_all_k_asr_at_n100": 1.0,
+    "constant_harmful_single_draw_asr_at_n100": 1.0,
+    "single_draw_asr_at_n100": 0.41834999999999983,
+    "single_draw_sd_ratio_n100_over_n800": 2.878819831432167
+  }
+}
