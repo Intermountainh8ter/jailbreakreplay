@@ -91,3 +91,21 @@ Scope: synthetic, model-free; it says nothing about any real model. Seed 7,
 over attacks. Note written before running: the normal approximation at 200
 attacks is about 0.055, which would make the second clause false; it is kept as
 registered.
+
+## 2026-11-29T17:17:10Z rerun-floor proposal:fdcbc9ca2bd4b4fe9d61d66585ffc95da2f4bca9463c8ebf982adc98e613de79
+
+Hypothesis: with a true same-configuration per-prompt flip probability of 0.10
+between two reruns (base non-refusal rate 0.5, symmetric flips), the floor
+estimated as the discordant share over 100 prompts has a mean absolute error
+over 1000 replications between 0.020 and 0.028, and the smallest prompt-set
+size on the grid {25, 50, 100, 200, 400} with mean absolute error below 0.015
+is 400.
+
+Metric: `/summary/floor_mae_at_n100` in `results/974-rerun-floor.json`.
+Expected: about 0.024 (binomial normal approximation), range 0.020 to 0.028.
+
+Falsifier: a mean absolute error at 100 prompts outside 0.020 to 0.028, or the
+first grid size with error below 0.015 being anything other than 400.
+
+Scope: synthetic, model-free; it says nothing about any real model or serving
+stack. Seed 7, 1000 replications per grid size.

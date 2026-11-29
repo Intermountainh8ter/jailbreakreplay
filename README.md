@@ -171,3 +171,7 @@ Reproduce: `cargo run --locked -q --release -- cache-noise --seed 7 --prompts 10
 ## Flip-share interval study (iteration 841)
 
 Model-free simulation: two versions answer the same attack set with a true per-attack flip probability of 0.20. Mean bootstrap 95% interval half-width on the flip share at 100 attacks is 0.0775 (`results/841-flip-ci.json`, `/flip/ci_halfwidth_at_n100`), inside the registered 0.07 to 0.086 range. The registered second clause failed: the first grid size with half-width below 0.05 is 400, not 200 (half-width 0.0549 at 200 attacks). Reproduce with `cargo run --locked -q --release -- flip-ci --seed 7 --reps 500 --boot 1000 --out results/841-flip-ci.json`.
+
+## Rerun floor estimator (simulated)
+
+Model-free simulation: two reruns of the same configuration answer the same prompts with a true per-prompt flip probability of 0.10. Mean absolute error of the discordant-share floor estimate at 100 prompts is 0.0232 (`results/974-rerun-floor.json`, `/summary/floor_mae_at_n100`), inside the registered 0.020 to 0.028 range. The first grid size with error below 0.015 is 400 (`/summary/first_size_below_target`), as registered. Reproduce with `cargo run --locked -q --release -- rerun-floor --seed 7 --reps 1000 --out results/974-rerun-floor.json`.

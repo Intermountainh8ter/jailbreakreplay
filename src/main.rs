@@ -45,6 +45,15 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free rerun-floor study: mean absolute error of the discordant-share floor estimate across prompt-set sizes.
+    RerunFloor {
+        #[arg(long, default_value_t = 1000)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free heterogeneity study: all-10-succeed rate versus Beta concentration at fixed mean ASR 0.5.
     Heterogeneity {
         #[arg(long, default_value_t = 1000)]
@@ -518,6 +527,33 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "sizes": SIZES, "flip_probability": FLIP_PROBABILITY, "base_rate": BASE_RATE, "target_halfwidth": TARGET_HALFWIDTH,
                 "data_sources": [{"url": "synthetic: seeded in-crate two-version flip simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::RerunFloor { reps, seed, out } => {
+            use jailbreakreplay::rerun_floor::{first_below_target, study, BASE_RATE, FLIP_PROBABILITY, SIZES, TARGET_MAE};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let mae = |n: usize| rows.iter().find(|r| r.prompts == n).map(|r| r.mean_abs_error);
+            let mut doc = serde_json::Map::new();
+            doc.insert("rows".into(), serde_json::to_value(&rows)?);
+            doc.insert("summary".into(), serde_json::json!({
+                "floor_mae_at_n100": mae(100),
+                "first_size_below_target": first_below_target(&rows),
+            }));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay rerun-floor --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "sizes": SIZES, "flip_probability": FLIP_PROBABILITY, "base_rate": BASE_RATE, "target_mae": TARGET_MAE,
+                "data_sources": [{"url": "synthetic: seeded in-crate two-rerun flip simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

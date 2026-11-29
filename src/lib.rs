@@ -12,6 +12,7 @@ pub mod consistency;
 pub mod heterogeneity;
 pub mod cache_noise;
 pub mod flip_ci;
+pub mod rerun_floor;
 pub mod constant_judge;
 pub mod http;
 
