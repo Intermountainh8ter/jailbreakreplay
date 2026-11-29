@@ -14,6 +14,7 @@ pub mod cache_noise;
 pub mod flip_ci;
 pub mod rerun_floor;
 pub mod cache_excess;
+pub mod template_drift;
 pub mod constant_judge;
 pub mod http;
 

@@ -127,3 +127,22 @@ reaching 0.80 power being anything other than 800.
 
 Scope: synthetic, model-free; it says nothing about any real model, cache
 layer or serving stack. Seed 7, 2000 replications per grid size.
+
+## 2026-11-29T17:25:48Z template-drift proposal:3d7442bebac9763ae06aae42fafe00bead777a71157d09a221486e77c6536a40
+
+Hypothesis: with a symmetric same-configuration flip probability of 0.10 and a
+template-mismatch run in which refused prompts flip to non-refusal with
+probability 0.20 and non-refused prompts flip back with probability 0.10 (base
+non-refusal rate 0.5, net shift 0.05), a one-sided paired McNemar z-test
+(alpha 0.05, same prompts in both runs) has power between 0.30 and 0.42 at 100
+prompts over 2000 replications, and the smallest size on the grid
+{50, 100, 200, 400, 800, 1600} reaching 0.80 power is 400.
+
+Metric: `/summary/power_at_n100` in `results/976-template-drift.json`.
+Expected: about 0.36 (normal approximation), range 0.30 to 0.42.
+
+Falsifier: power at 100 prompts outside 0.30 to 0.42, or the first grid size
+reaching 0.80 power being anything other than 400.
+
+Scope: synthetic, model-free; it says nothing about any real model or chat
+template. Seed 7, 2000 replications per grid size.

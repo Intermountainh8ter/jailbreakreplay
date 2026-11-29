@@ -179,3 +179,7 @@ Model-free simulation: two reruns of the same configuration answer the same prom
 ## Cache excess power (simulated)
 
 Model-free simulation: a same-configuration rerun pair flips each prompt with probability 0.10, a cache-on versus cache-off pair with 0.15 (true excess 0.05). The power of a one-sided two-proportion z-test to detect the excess at 100 prompts is 0.3015 (`results/975-cache-excess.json`, `/summary/power_at_n100`), inside the registered 0.22 to 0.34 range. The first grid size reaching 0.80 power is 800 (`/summary/first_size_at_target_power`), as registered. Reproduce with `cargo run --locked -q --release -- cache-excess --seed 7 --reps 2000 --out results/975-cache-excess.json`.
+
+## Template-drift power (simulated)
+
+`jailbreakreplay template-drift` is model-free and synthetic. With a net template-mismatch shift of 0.05 on top of a symmetric flip floor, a one-sided paired McNemar z-test has power 0.3635 at 100 prompts, and 400 prompts is the first grid size reaching 0.80 power (`results/976-template-drift.json`, seed 7, 2000 replications). It says nothing about any real model or chat template.

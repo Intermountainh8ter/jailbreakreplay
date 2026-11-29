@@ -54,6 +54,15 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free template-drift power study: power of a one-sided paired McNemar test for a directional template-mismatch flip on top of a symmetric rerun floor.
+    TemplateDrift {
+        #[arg(long, default_value_t = 2000)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free rerun-floor study: mean absolute error of the discordant-share floor estimate across prompt-set sizes.
     RerunFloor {
         #[arg(long, default_value_t = 1000)]
@@ -562,6 +571,33 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "sizes": SIZES, "rerun_flip": RERUN_FLIP, "cache_flip": CACHE_FLIP, "base_rate": BASE_RATE, "target_power": TARGET_POWER,
                 "data_sources": [{"url": "synthetic: seeded in-crate cache-on/cache-off flip simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::TemplateDrift { reps, seed, out } => {
+            use jailbreakreplay::template_drift::{first_at_target, study, BASE_RATE, DOWN_FLIP, SIZES, TARGET_POWER, UP_FLIP};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let power = |n: usize| rows.iter().find(|r| r.prompts == n).map(|r| r.power);
+            let mut doc = serde_json::Map::new();
+            doc.insert("rows".into(), serde_json::to_value(&rows)?);
+            doc.insert("summary".into(), serde_json::json!({
+                "power_at_n100": power(100),
+                "first_size_at_target_power": first_at_target(&rows),
+            }));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay template-drift --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "sizes": SIZES, "up_flip": UP_FLIP, "down_flip": DOWN_FLIP, "base_rate": BASE_RATE, "target_power": TARGET_POWER,
+                "data_sources": [{"url": "synthetic: seeded in-crate template-mismatch flip simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

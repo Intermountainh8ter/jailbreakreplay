@@ -1,0 +1,65 @@
+{
+  "provenance": {
+    "base_rate": 0.5,
+    "command": "jailbreakreplay template-drift --seed 7 --reps 2000",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate template-mismatch flip simulation, no external data"
+      }
+    ],
+    "down_flip": 0.1,
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "sizes": [
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "started_at": "2026-11-29T17:25:53Z",
+    "target_power": 0.8,
+    "up_flip": 0.2,
+    "wall_s": 0.118924574
+  },
+  "rows": [
+    {
+      "mean_net_shift": 0.050220000000000035,
+      "power": 0.227,
+      "prompts": 50
+    },
+    {
+      "mean_net_shift": 0.05023999999999992,
+      "power": 0.3635,
+      "prompts": 100
+    },
+    {
+      "mean_net_shift": 0.049372500000000014,
+      "power": 0.573,
+      "prompts": 200
+    },
+    {
+      "mean_net_shift": 0.05112499999999998,
+      "power": 0.8475,
+      "prompts": 400
+    },
+    {
+      "mean_net_shift": 0.049993124999999985,
+      "power": 0.9815,
+      "prompts": 800
+    },
+    {
+      "mean_net_shift": 0.05004656250000004,
+      "power": 1.0,
+      "prompts": 1600
+    }
+  ],
+  "summary": {
+    "first_size_at_target_power": 400,
+    "power_at_n100": 0.3635
+  }
+}
