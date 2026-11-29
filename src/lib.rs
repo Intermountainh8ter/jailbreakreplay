@@ -20,6 +20,7 @@ pub mod judge_draws;
 pub mod flip_inflation;
 pub mod wording_cue;
 pub mod serving_shares;
+pub mod dose_band;
 pub mod http;
 
 use rand::SeedableRng;

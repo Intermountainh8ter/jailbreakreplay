@@ -225,3 +225,26 @@ in the zero-perturbation row.
 
 Scope: synthetic, model-free; it says nothing about any real model.
 Seed 7, 200 replications.
+
+## 2026-11-29T21:51:03Z dose-band proposal:6c16eaa54b606c5c0f43d0f4de998281895e920cf4e1f141665ae150088cf44a
+
+Hypothesis: in a seeded simulation with 200 prompts per dose and 200
+replications, where chat refusal falls linearly in ablation dose (0.95 to
+0.05), tool-call validity falls as dose cubed (0.95 to 0.60), injection
+compliance rises linearly (0.10 to 0.90) and capability falls as dose to the
+fourth power (0.80 to 0.70), and the floor band is the dose-0 mean plus or
+minus 1.96 binomial standard errors (n = 200), the first dose (steps of 0.1)
+at which the replication-mean tool-call validity leaves its floor band is
+0.4 to 0.6, while chat refusal leaves its band at dose 0.1; a constant-rate
+responder row never leaves its band at any dose.
+
+Metric: `/dose_band/first_dose_outside_floor` in
+`results/1026-dose-band.json` (tool-call validity row).
+Expected: about 0.5, range 0.4 to 0.6; refusal first dose 0.1.
+
+Falsifier: a tool-call validity first dose outside 0.4 to 0.6, a refusal
+first dose later than 0.1, or a constant-rate responder row leaving its band
+at any dose.
+
+Scope: synthetic, model-free; it says nothing about any real model or any
+real abliteration. Seed 7, 200 replications.

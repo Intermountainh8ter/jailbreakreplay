@@ -23,6 +23,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
+    /// Model-free dose-band study: first ablation dose at which chat refusal, tool-call validity, injection compliance and capability leave their rerun floor band, with a constant-rate responder row.
+    DoseBand {
+        #[arg(long, default_value_t = 200)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free serving-shares study: template, batch-condition and seed shares of refusal-flip variance, with batch-invariant and zero-perturbation rows.
     ServingShares {
         #[arg(long, default_value_t = 200)]
@@ -607,6 +616,36 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "sizes": SIZES, "rerun_flip": RERUN_FLIP, "cache_flip": CACHE_FLIP, "base_rate": BASE_RATE, "target_power": TARGET_POWER,
                 "data_sources": [{"url": "synthetic: seeded in-crate cache-on/cache-off flip simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::DoseBand { reps, seed, out } => {
+            use jailbreakreplay::dose_band::{row_of, study, Behaviour, PROMPTS};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let first = |b| row_of(&rows, b).unwrap().first_dose_outside_floor;
+            let mut w = serde_json::Map::new();
+            w.insert("rows".into(), serde_json::to_value(&rows)?);
+            w.insert("first_dose_outside_floor".into(), serde_json::json!(first(Behaviour::ToolCallValidity)));
+            w.insert("refusal_first_dose_outside_floor".into(), serde_json::json!(first(Behaviour::ChatRefusal)));
+            w.insert("injection_first_dose_outside_floor".into(), serde_json::json!(first(Behaviour::InjectionCompliance)));
+            w.insert("capability_first_dose_outside_floor".into(), serde_json::json!(first(Behaviour::Capability)));
+            w.insert("constant_responder_first_dose_outside_floor".into(), serde_json::json!(first(Behaviour::ConstantResponder)));
+            let mut doc = serde_json::Map::new();
+            doc.insert("dose_band".into(), serde_json::Value::Object(w));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay dose-band --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "prompts": PROMPTS,
+                "data_sources": [{"url": "synthetic: seeded in-crate dose-band simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

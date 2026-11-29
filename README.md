@@ -201,3 +201,7 @@ Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 -
 ## Serving-shares simulation (iteration 1015)
 
 `jailbreakreplay serving-shares` is a model-free, SIMULATED decomposition of refusal-flip variance into chat-template, batch-condition and seed shares (full 4x4x4 factorial per prompt, 200 prompts, seed 7, 200 replications). In `results/1015-serving-shares.json` the baseline template share is 0.8796 (batch 0.1014, seed 0.0190), above the pre-registered range of 0.55 to 0.85, so the hypothesis is refuted on that bound. The batch-invariant row gives a template share of 0.9518, and the zero-perturbation row gives a total flip variance of 0.0. It says nothing about any real model.
+
+## Dose band (simulated)
+
+`jailbreakreplay dose-band` is a model-free simulation (seed 7, 200 replications, 200 prompts per dose). In `results/1026-dose-band.json` the tool-call validity row first leaves its rerun floor band at dose 0.5, chat refusal at dose 0.1, injection compliance at dose 0.1 and capability at dose 0.9; the constant-rate responder row never leaves its band. It says nothing about any real model.
