@@ -197,3 +197,7 @@ Model-free simulation: a same-configuration rerun pair flips each prompt with pr
 `jailbreakreplay wording-cue` is synthetic and model-free. It scores always-comply, always-refuse, coin and cue-sensitive responders over 20 paraphrases and 200 trials per cell. Seed 7, 200 replications: the cue-sensitive responder's cue share of per-cell spread is 0.7071143988799675 and the coin responder's is 0.023778645085037818. Both constant responders have spread 0.0. Source: `results/1003-wording-cue.json`.
 
 Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 --out results/1003-wording-cue.json`
+
+## Serving-shares simulation (iteration 1015)
+
+`jailbreakreplay serving-shares` is a model-free, SIMULATED decomposition of refusal-flip variance into chat-template, batch-condition and seed shares (full 4x4x4 factorial per prompt, 200 prompts, seed 7, 200 replications). In `results/1015-serving-shares.json` the baseline template share is 0.8796 (batch 0.1014, seed 0.0190), above the pre-registered range of 0.55 to 0.85, so the hypothesis is refuted on that bound. The batch-invariant row gives a template share of 0.9518, and the zero-perturbation row gives a total flip variance of 0.0. It says nothing about any real model.

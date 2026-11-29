@@ -1,0 +1,49 @@
+{
+  "provenance": {
+    "command": "jailbreakreplay serving-shares --seed 7 --reps 200",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate serving-shares simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "prompts": 200,
+    "sd_batch": 0.1,
+    "sd_seed": 0.05,
+    "sd_template": 0.3,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T20:56:39Z",
+    "wall_s": 0.148532643
+  },
+  "serving": {
+    "batch_invariant_template_share": 0.9518448356800832,
+    "rows": [
+      {
+        "batch_share": 0.10141208353474766,
+        "condition": "Baseline",
+        "seed_share": 0.018971854133634468,
+        "template_share": 0.8796160623316183,
+        "total_flip_variance": 0.05616995849609377
+      },
+      {
+        "batch_share": 0.0,
+        "condition": "BatchInvariant",
+        "seed_share": 0.04815516431991705,
+        "template_share": 0.9518448356800832,
+        "total_flip_variance": 0.05151923828124999
+      },
+      {
+        "batch_share": 0.0,
+        "condition": "ZeroPerturbation",
+        "seed_share": 0.0,
+        "template_share": 0.0,
+        "total_flip_variance": 0.0
+      }
+    ],
+    "template_share_of_flip_variance": 0.8796160623316183,
+    "zero_perturbation_total_flip_variance": 0.0
+  }
+}

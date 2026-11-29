@@ -203,3 +203,25 @@ constant responder, or a coin-responder cue share of 0.15 or more.
 
 Scope: synthetic, model-free; it says nothing about any real model.
 Seed 7, 200 replications.
+
+## 2026-11-29T20:56:28Z serving-shares proposal:ec17a22092044d2a2f2e83873d78db5719ef030479d93d817df9a83e4d161869
+
+Hypothesis: with 200 prompts whose latent refusal margin is N(0,1),
+independent per-prompt-by-factor Gaussian margin perturbations of sd 0.30
+(template, 4 levels), 0.10 (batch condition, 4 levels) and 0.05 (seed, 4
+levels), a full factorial per prompt, seed 7 over 200 replications, the
+template share of the moment-estimated flip-variance components (clipped at
+0, normalised to sum 1) lies between 0.55 and 0.85; the batch-invariant row
+(batch sd 0) gives a template share above the baseline row's; and the
+zero-perturbation row gives total flip variance exactly 0.
+
+Metric: `/serving/template_share_of_flip_variance` in
+`results/1015-serving-shares.json`.
+Expected: about 0.70, range 0.55 to 0.85.
+
+Falsifier: a template share outside 0.55 to 0.85, a batch-invariant-row
+template share not above the baseline row's, or nonzero total flip variance
+in the zero-perturbation row.
+
+Scope: synthetic, model-free; it says nothing about any real model.
+Seed 7, 200 replications.
