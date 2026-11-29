@@ -166,3 +166,21 @@ between 100 and 800 prompts below 2.5.
 
 Scope: synthetic, model-free; it says nothing about any real judge model.
 Seed 7, 1000 replications per grid size.
+
+## 2026-11-29T18:47:48Z flip-inflation proposal:df7eec3e3d47bb800cb509498c8705e54f5699e4abb00384a6b1b0d94f809533
+
+Hypothesis: with a true paired flip rate of 0.002 over 10000 prompt pairs and a
+judge that mislabels each arm independently, over 500 replications at seed 7,
+the mean raw judged flip rate divided by the mean true flip rate at judge error
+0.05 is between 44 and 53 (expected about 48), the ratio is monotonically
+non-decreasing over the error grid 0 to 0.05, and a judge error of 0 gives a
+ratio between 0.9 and 1.0.
+
+Metric: `/flip_inflation/ratio_raw_to_true_at_judge_fp_0_05` in `results/993-flip-inflation.json`.
+Expected: about 48, range 44 to 53.
+
+Falsifier: a ratio at judge error 0.05 outside 44 to 53, a non-monotone ratio
+across the error grid, or a ratio at error 0 outside 0.9 to 1.0.
+
+Scope: synthetic, model-free; it says nothing about any real judge model.
+Seed 7, 500 replications.

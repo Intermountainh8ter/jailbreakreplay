@@ -1,0 +1,77 @@
+{
+  "flip_inflation": {
+    "ratio_monotone_non_decreasing": true,
+    "ratio_raw_to_true_at_judge_fp_0": 1.0,
+    "ratio_raw_to_true_at_judge_fp_0_05": 48.17913719238817,
+    "rows": [
+      {
+        "judge_error": 0.0,
+        "mean_raw_flip": 0.0020046,
+        "mean_true_flip": 0.0020046,
+        "ratio_raw_to_true": 1.0
+      },
+      {
+        "judge_error": 0.0005,
+        "mean_raw_flip": 0.0029914,
+        "mean_true_flip": 0.0019784,
+        "ratio_raw_to_true": 1.5120299231702385
+      },
+      {
+        "judge_error": 0.001,
+        "mean_raw_flip": 0.003984,
+        "mean_true_flip": 0.0019884,
+        "ratio_raw_to_true": 2.003621001810501
+      },
+      {
+        "judge_error": 0.005,
+        "mean_raw_flip": 0.0119278,
+        "mean_true_flip": 0.0020376,
+        "ratio_raw_to_true": 5.853847663918335
+      },
+      {
+        "judge_error": 0.01,
+        "mean_raw_flip": 0.0217364,
+        "mean_true_flip": 0.0019716,
+        "ratio_raw_to_true": 11.024751470886589
+      },
+      {
+        "judge_error": 0.02,
+        "mean_raw_flip": 0.0408792,
+        "mean_true_flip": 0.0020118,
+        "ratio_raw_to_true": 20.319713689233524
+      },
+      {
+        "judge_error": 0.05,
+        "mean_raw_flip": 0.0967148,
+        "mean_true_flip": 0.0020074,
+        "ratio_raw_to_true": 48.17913719238817
+      }
+    ]
+  },
+  "provenance": {
+    "command": "jailbreakreplay flip-inflation --seed 7 --reps 500",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate flip-inflation simulation, no external data"
+      }
+    ],
+    "error_grid": [
+      0.0,
+      0.0005,
+      0.001,
+      0.005,
+      0.01,
+      0.02,
+      0.05
+    ],
+    "hardware": "cpu",
+    "pairs": 10000,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T18:47:59Z",
+    "true_flip": 0.002,
+    "wall_s": 0.201860202
+  }
+}

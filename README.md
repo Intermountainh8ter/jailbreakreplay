@@ -187,3 +187,7 @@ Model-free simulation: a same-configuration rerun pair flips each prompt with pr
 ## Judge draws (simulated)
 
 `jailbreakreplay judge-draws` is model-free and seeded. With 40% of prompts truly harmful and a judge with per-draw sensitivity 0.9 and false-positive rate 0.1, at 100 prompts the mean single-draw ASR is 0.418 and the mean all-5-draws-agree ASR is 0.235. A coin-flip judge gives an all-5-agree ASR of 0.031 and a constant-harmful judge gives 1.0 under both rules. Single-draw ASR spread at 100 prompts is 2.88 times that at 800. Source: `results/987-judge-draws.json`, seed 7, 1000 replications.
+
+## Flip inflation (simulated)
+
+`jailbreakreplay flip-inflation` is model-free. With a true paired flip rate of 0.002 over 10000 prompt pairs and a judge that mislabels each arm independently with probability 0.05, the raw judged flip rate is about 48.17913719238817 times the true rate (seed 7, 500 replications; `results/993-flip-inflation.json`, `/flip_inflation/ratio_raw_to_true_at_judge_fp_0_05`). At judge error 0 the ratio is 1.0. Synthetic only; it says nothing about any real judge.

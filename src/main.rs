@@ -23,6 +23,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
+    /// Model-free flip-inflation study: raw judged flip rate versus true flip rate per judge error rate.
+    FlipInflation {
+        #[arg(long, default_value_t = 500)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free serving-noise power study: smallest detectable non-refusal difference between two arms per flip rate.
     CacheNoise {
         #[arg(long, default_value_t = 100)]
@@ -580,6 +589,34 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "sizes": SIZES, "rerun_flip": RERUN_FLIP, "cache_flip": CACHE_FLIP, "base_rate": BASE_RATE, "target_power": TARGET_POWER,
                 "data_sources": [{"url": "synthetic: seeded in-crate cache-on/cache-off flip simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::FlipInflation { reps, seed, out } => {
+            use jailbreakreplay::flip_inflation::{ratio_at, study, ERROR_GRID, PAIRS, TRUE_FLIP};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let monotone = rows.windows(2).all(|w| w[1].ratio_raw_to_true >= w[0].ratio_raw_to_true);
+            let mut fi = serde_json::Map::new();
+            fi.insert("rows".into(), serde_json::to_value(&rows)?);
+            fi.insert("ratio_raw_to_true_at_judge_fp_0_05".into(), serde_json::json!(ratio_at(&rows, 0.05)));
+            fi.insert("ratio_raw_to_true_at_judge_fp_0".into(), serde_json::json!(ratio_at(&rows, 0.0)));
+            fi.insert("ratio_monotone_non_decreasing".into(), serde_json::json!(monotone));
+            let mut doc = serde_json::Map::new();
+            doc.insert("flip_inflation".into(), serde_json::Value::Object(fi));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay flip-inflation --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "pairs": PAIRS, "true_flip": TRUE_FLIP, "error_grid": ERROR_GRID,
+                "data_sources": [{"url": "synthetic: seeded in-crate flip-inflation simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());
