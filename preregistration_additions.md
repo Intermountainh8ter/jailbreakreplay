@@ -109,3 +109,21 @@ first grid size with error below 0.015 being anything other than 400.
 
 Scope: synthetic, model-free; it says nothing about any real model or serving
 stack. Seed 7, 1000 replications per grid size.
+
+## 2026-11-29T17:21:14Z cache-excess proposal:a09d24fc36399c5e64e6baf9524ee2fffaed6b6957b7984469c5c69dd80066a4
+
+Hypothesis: with a same-configuration rerun flip probability of 0.10 and a
+cache-on versus cache-off flip probability of 0.15 (true excess 0.05, base
+non-refusal rate 0.5), the power of a one-sided two-proportion z-test (alpha
+0.05, independent prompt sets per pair) to detect the excess is between 0.22
+and 0.34 at 100 prompts over 2000 replications, and the smallest size on the
+grid {50, 100, 200, 400, 800, 1600} reaching 0.80 power is 800.
+
+Metric: `/summary/power_at_n100` in `results/975-cache-excess.json`.
+Expected: about 0.28 (normal approximation), range 0.22 to 0.34.
+
+Falsifier: power at 100 prompts outside 0.22 to 0.34, or the first grid size
+reaching 0.80 power being anything other than 800.
+
+Scope: synthetic, model-free; it says nothing about any real model, cache
+layer or serving stack. Seed 7, 2000 replications per grid size.

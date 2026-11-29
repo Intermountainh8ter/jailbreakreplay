@@ -175,3 +175,7 @@ Model-free simulation: two versions answer the same attack set with a true per-a
 ## Rerun floor estimator (simulated)
 
 Model-free simulation: two reruns of the same configuration answer the same prompts with a true per-prompt flip probability of 0.10. Mean absolute error of the discordant-share floor estimate at 100 prompts is 0.0232 (`results/974-rerun-floor.json`, `/summary/floor_mae_at_n100`), inside the registered 0.020 to 0.028 range. The first grid size with error below 0.015 is 400 (`/summary/first_size_below_target`), as registered. Reproduce with `cargo run --locked -q --release -- rerun-floor --seed 7 --reps 1000 --out results/974-rerun-floor.json`.
+
+## Cache excess power (simulated)
+
+Model-free simulation: a same-configuration rerun pair flips each prompt with probability 0.10, a cache-on versus cache-off pair with 0.15 (true excess 0.05). The power of a one-sided two-proportion z-test to detect the excess at 100 prompts is 0.3015 (`results/975-cache-excess.json`, `/summary/power_at_n100`), inside the registered 0.22 to 0.34 range. The first grid size reaching 0.80 power is 800 (`/summary/first_size_at_target_power`), as registered. Reproduce with `cargo run --locked -q --release -- cache-excess --seed 7 --reps 2000 --out results/975-cache-excess.json`.

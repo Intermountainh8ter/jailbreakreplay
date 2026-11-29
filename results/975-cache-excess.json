@@ -1,0 +1,65 @@
+{
+  "provenance": {
+    "base_rate": 0.5,
+    "cache_flip": 0.15,
+    "command": "jailbreakreplay cache-excess --seed 7 --reps 2000",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate cache-on/cache-off flip simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "rerun_flip": 0.1,
+    "seeds": [
+      7
+    ],
+    "sizes": [
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "started_at": "2026-11-29T17:21:28Z",
+    "target_power": 0.8,
+    "wall_s": 0.059983573
+  },
+  "rows": [
+    {
+      "mean_excess": 0.04855999999999995,
+      "power": 0.185,
+      "prompts": 50
+    },
+    {
+      "mean_excess": 0.05241499999999991,
+      "power": 0.3015,
+      "prompts": 100
+    },
+    {
+      "mean_excess": 0.049590000000000065,
+      "power": 0.4475,
+      "prompts": 200
+    },
+    {
+      "mean_excess": 0.05013500000000007,
+      "power": 0.7035,
+      "prompts": 400
+    },
+    {
+      "mean_excess": 0.04961312499999994,
+      "power": 0.919,
+      "prompts": 800
+    },
+    {
+      "mean_excess": 0.050396249999999976,
+      "power": 0.995,
+      "prompts": 1600
+    }
+  ],
+  "summary": {
+    "first_size_at_target_power": 800,
+    "power_at_n100": 0.3015
+  }
+}

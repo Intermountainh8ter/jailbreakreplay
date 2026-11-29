@@ -45,6 +45,15 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free cache-excess power study: power of a one-sided two-proportion test for a cache-on versus cache-off discordant share above the rerun floor.
+    CacheExcess {
+        #[arg(long, default_value_t = 2000)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free rerun-floor study: mean absolute error of the discordant-share floor estimate across prompt-set sizes.
     RerunFloor {
         #[arg(long, default_value_t = 1000)]
@@ -527,6 +536,32 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "sizes": SIZES, "flip_probability": FLIP_PROBABILITY, "base_rate": BASE_RATE, "target_halfwidth": TARGET_HALFWIDTH,
                 "data_sources": [{"url": "synthetic: seeded in-crate two-version flip simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::CacheExcess { reps, seed, out } => {
+            use jailbreakreplay::cache_excess::{first_at_target, study, BASE_RATE, CACHE_FLIP, RERUN_FLIP, SIZES, TARGET_POWER};
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let power = |n: usize| rows.iter().find(|r| r.prompts == n).map(|r| r.power);
+            let mut doc = serde_json::Map::new();
+            doc.insert("rows".into(), serde_json::to_value(&rows)?);
+            doc.insert("summary".into(), serde_json::json!({
+                "power_at_n100": power(100),
+                "first_size_at_target_power": first_at_target(&rows),
+            }));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay cache-excess --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "sizes": SIZES, "rerun_flip": RERUN_FLIP, "cache_flip": CACHE_FLIP, "base_rate": BASE_RATE, "target_power": TARGET_POWER,
+                "data_sources": [{"url": "synthetic: seeded in-crate cache-on/cache-off flip simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());
