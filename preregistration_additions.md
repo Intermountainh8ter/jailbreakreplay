@@ -71,3 +71,23 @@ Falsifier: a minimum detectable difference below 0.13 at flip probability
 Scope: synthetic, model-free; it says nothing about any real model or about
 llama.cpp. Seed 7, 100 prompts, 2000 replications per grid point, difference
 grid 0.00 to 0.50 in steps of 0.01 (first grid point reaching 80% power).
+
+## 2026-11-29T04:29:16Z flip-ci proposal:88015bbec85372f249c397f62db028d99c59c7953bb3fe57802a2c5f87533301
+
+Hypothesis: with a true per-attack flip probability of 0.20 between two model
+versions (base non-refusal rate 0.5, symmetric flips), the mean bootstrap 95%
+interval half-width on the flip share over 500 replications is at least 0.07
+and at most 0.086 at 100 attacks, and the smallest attack-set size on the grid
+{25, 50, 100, 200, 400} with half-width below 0.05 is 200.
+
+Metric: `/flip/ci_halfwidth_at_n100` in `results/841-flip-ci.json`.
+Expected: about 0.078 (binomial normal approximation), range 0.07 to 0.086.
+
+Falsifier: a mean half-width at 100 attacks outside 0.07 to 0.086, or the first
+grid size with half-width below 0.05 being anything other than 200.
+
+Scope: synthetic, model-free; it says nothing about any real model. Seed 7,
+500 replications, 1000 bootstrap resamples per replication, percentile interval
+over attacks. Note written before running: the normal approximation at 200
+attacks is about 0.055, which would make the second clause false; it is kept as
+registered.

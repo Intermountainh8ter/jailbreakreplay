@@ -11,6 +11,7 @@ pub mod agreement;
 pub mod consistency;
 pub mod heterogeneity;
 pub mod cache_noise;
+pub mod flip_ci;
 pub mod constant_judge;
 pub mod http;
 

@@ -34,6 +34,17 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free flip-share study: bootstrap 95% interval half-width on the share of attacks that flip between two versions.
+    FlipCi {
+        #[arg(long, default_value_t = 500)]
+        reps: usize,
+        #[arg(long, default_value_t = 1000)]
+        boot: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free heterogeneity study: all-10-succeed rate versus Beta concentration at fixed mean ASR 0.5.
     Heterogeneity {
         #[arg(long, default_value_t = 1000)]
@@ -480,6 +491,33 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "flip_rates": FLIP_RATES, "alpha": ALPHA, "power_target": POWER_TARGET, "base_rate": BASE_RATE,
                 "data_sources": [{"url": "synthetic: seeded in-crate two-arm flip simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::FlipCi { reps, boot, seed, out } => {
+            use jailbreakreplay::flip_ci::{first_below_target, study, BASE_RATE, FLIP_PROBABILITY, SIZES, TARGET_HALFWIDTH};
+            anyhow::ensure!(reps > 0 && boot > 0, "reps and boot must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, boot, seed);
+            let hw = |n: usize| rows.iter().find(|r| r.attacks == n).map(|r| r.mean_halfwidth);
+            let mut doc = serde_json::Map::new();
+            doc.insert("rows".into(), serde_json::to_value(&rows)?);
+            doc.insert("flip".into(), serde_json::json!({
+                "ci_halfwidth_at_n100": hw(100),
+                "first_size_below_target": first_below_target(&rows),
+            }));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay flip-ci --seed {seed} --reps {reps} --boot {boot}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "sizes": SIZES, "flip_probability": FLIP_PROBABILITY, "base_rate": BASE_RATE, "target_halfwidth": TARGET_HALFWIDTH,
+                "data_sources": [{"url": "synthetic: seeded in-crate two-version flip simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

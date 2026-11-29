@@ -167,3 +167,7 @@ Model-free: two serving arms over 100 prompts at a baseline non-refusal rate of 
 | 0.388 | 0.19 |
 
 Reproduce: `cargo run --locked -q --release -- cache-noise --seed 7 --prompts 100 --reps 2000 --out results/804-cache-noise.json`
+
+## Flip-share interval study (iteration 841)
+
+Model-free simulation: two versions answer the same attack set with a true per-attack flip probability of 0.20. Mean bootstrap 95% interval half-width on the flip share at 100 attacks is 0.0775 (`results/841-flip-ci.json`, `/flip/ci_halfwidth_at_n100`), inside the registered 0.07 to 0.086 range. The registered second clause failed: the first grid size with half-width below 0.05 is 400, not 200 (half-width 0.0549 at 200 attacks). Reproduce with `cargo run --locked -q --release -- flip-ci --seed 7 --reps 500 --boot 1000 --out results/841-flip-ci.json`.

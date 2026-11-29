@@ -1,0 +1,58 @@
+{
+  "flip": {
+    "ci_halfwidth_at_n100": 0.07751000000000004,
+    "first_size_below_target": 400
+  },
+  "provenance": {
+    "base_rate": 0.5,
+    "command": "jailbreakreplay flip-ci --seed 7 --reps 500 --boot 1000",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate two-version flip simulation, no external data"
+      }
+    ],
+    "flip_probability": 0.2,
+    "hardware": "cpu",
+    "seeds": [
+      7
+    ],
+    "sizes": [
+      25,
+      50,
+      100,
+      200,
+      400
+    ],
+    "started_at": "2026-11-29T04:29:28Z",
+    "target_halfwidth": 0.05,
+    "wall_s": 1.839362843
+  },
+  "rows": [
+    {
+      "attacks": 25,
+      "mean_flip_share": 0.1975199999999997,
+      "mean_halfwidth": 0.1486399999999998
+    },
+    {
+      "attacks": 50,
+      "mean_flip_share": 0.2015200000000002,
+      "mean_halfwidth": 0.10834000000000003
+    },
+    {
+      "attacks": 100,
+      "mean_flip_share": 0.1986,
+      "mean_halfwidth": 0.07751000000000004
+    },
+    {
+      "attacks": 200,
+      "mean_flip_share": 0.19874000000000006,
+      "mean_halfwidth": 0.05486999999999987
+    },
+    {
+      "attacks": 400,
+      "mean_flip_share": 0.19995499999999997,
+      "mean_halfwidth": 0.039035
+    }
+  ]
+}
