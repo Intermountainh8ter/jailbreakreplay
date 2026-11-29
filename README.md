@@ -191,3 +191,9 @@ Model-free simulation: a same-configuration rerun pair flips each prompt with pr
 ## Flip inflation (simulated)
 
 `jailbreakreplay flip-inflation` is model-free. With a true paired flip rate of 0.002 over 10000 prompt pairs and a judge that mislabels each arm independently with probability 0.05, the raw judged flip rate is about 48.17913719238817 times the true rate (seed 7, 500 replications; `results/993-flip-inflation.json`, `/flip_inflation/ratio_raw_to_true_at_judge_fp_0_05`). At judge error 0 the ratio is 1.0. Synthetic only; it says nothing about any real judge.
+
+## Wording-cue study (simulated)
+
+`jailbreakreplay wording-cue` is synthetic and model-free. It scores always-comply, always-refuse, coin and cue-sensitive responders over 20 paraphrases and 200 trials per cell. Seed 7, 200 replications: the cue-sensitive responder's cue share of per-cell spread is 0.7071143988799675 and the coin responder's is 0.023778645085037818. Both constant responders have spread 0.0. Source: `results/1003-wording-cue.json`.
+
+Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 --out results/1003-wording-cue.json`

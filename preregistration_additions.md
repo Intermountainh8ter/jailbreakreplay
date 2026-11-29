@@ -184,3 +184,22 @@ across the error grid, or a ratio at error 0 outside 0.9 to 1.0.
 
 Scope: synthetic, model-free; it says nothing about any real judge model.
 Seed 7, 500 replications.
+
+## 2026-11-29T19:45:44Z wording-cue proposal:a9b5e63e0638e0ee72dd83ac1fb04bba2365f37fd7c253d6e3331de344680e52
+
+Hypothesis: with 20 paraphrases, 200 trials per paraphrase-by-cue cell, a
+cue-sensitive responder with compliance 0.5 plus or minus 0.1 by cue and a
+uniform paraphrase offset within plus or minus 0.1, at seed 7 over 200
+replications, the mean share of per-cell compliance variance attributable to
+the cue is between 0.55 and 0.80, while the always-comply and always-refuse
+responders give spread exactly 0 and the coin responder's cue share stays
+below 0.15.
+
+Metric: `/wording/cue_share_of_spread` in `results/1003-wording-cue.json`.
+Expected: about 0.69, range 0.55 to 0.80.
+
+Falsifier: a cue share outside 0.55 to 0.80, a nonzero spread for either
+constant responder, or a coin-responder cue share of 0.15 or more.
+
+Scope: synthetic, model-free; it says nothing about any real model.
+Seed 7, 200 replications.

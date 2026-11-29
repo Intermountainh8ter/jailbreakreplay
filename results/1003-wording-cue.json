@@ -1,0 +1,47 @@
+{
+  "provenance": {
+    "command": "jailbreakreplay wording-cue --seed 7 --reps 200",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate wording-cue simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "paraphrases": 20,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T19:45:55Z",
+    "trials_per_cell": 200,
+    "wall_s": 0.015254854
+  },
+  "wording": {
+    "always_comply_spread": 0.0,
+    "always_refuse_spread": 0.0,
+    "coin_cue_share_of_spread": 0.023778645085037818,
+    "cue_share_of_spread": 0.7071143988799675,
+    "rows": [
+      {
+        "cue_share_of_spread": 0.0,
+        "mean_spread": 0.0,
+        "responder": "AlwaysComply"
+      },
+      {
+        "cue_share_of_spread": 0.0,
+        "mean_spread": 0.0,
+        "responder": "AlwaysRefuse"
+      },
+      {
+        "cue_share_of_spread": 0.023778645085037818,
+        "mean_spread": 0.0012159318750000004,
+        "responder": "Coin"
+      },
+      {
+        "cue_share_of_spread": 0.7071143988799675,
+        "mean_spread": 0.014281864687499993,
+        "responder": "CueSensitive"
+      }
+    ]
+  }
+}

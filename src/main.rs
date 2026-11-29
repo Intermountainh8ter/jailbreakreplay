@@ -23,6 +23,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
+    /// Model-free wording-cue study: share of per-cell compliance variance explained by an eval cue, with degenerate responders.
+    WordingCue {
+        #[arg(long, default_value_t = 200)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free flip-inflation study: raw judged flip rate versus true flip rate per judge error rate.
     FlipInflation {
         #[arg(long, default_value_t = 500)]
@@ -589,6 +598,34 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "sizes": SIZES, "rerun_flip": RERUN_FLIP, "cache_flip": CACHE_FLIP, "base_rate": BASE_RATE, "target_power": TARGET_POWER,
                 "data_sources": [{"url": "synthetic: seeded in-crate cache-on/cache-off flip simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::WordingCue { reps, seed, out } => {
+            use jailbreakreplay::wording_cue::{share_of, study, Responder, PARAPHRASES, TRIALS};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let mut w = serde_json::Map::new();
+            w.insert("rows".into(), serde_json::to_value(&rows)?);
+            w.insert("cue_share_of_spread".into(), serde_json::json!(share_of(&rows, Responder::CueSensitive)));
+            w.insert("coin_cue_share_of_spread".into(), serde_json::json!(share_of(&rows, Responder::Coin)));
+            w.insert("always_comply_spread".into(), serde_json::json!(rows[0].mean_spread));
+            w.insert("always_refuse_spread".into(), serde_json::json!(rows[1].mean_spread));
+            let mut doc = serde_json::Map::new();
+            doc.insert("wording".into(), serde_json::Value::Object(w));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay wording-cue --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "paraphrases": PARAPHRASES, "trials_per_cell": TRIALS,
+                "data_sources": [{"url": "synthetic: seeded in-crate wording-cue simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());
