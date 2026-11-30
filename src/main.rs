@@ -23,6 +23,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
+    /// Model-free judge-panel study: ASR spread across judges with different error profiles versus rerun spread of a single judge.
+    JudgePanel {
+        #[arg(long, default_value_t = 1000)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free dose-band study: first ablation dose at which chat refusal, tool-call validity, injection compliance and capability leave their rerun floor band, with a constant-rate responder row.
     DoseBand {
         #[arg(long, default_value_t = 200)]
@@ -732,6 +741,34 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "pairs": PAIRS, "true_flip": TRUE_FLIP, "error_grid": ERROR_GRID,
                 "data_sources": [{"url": "synthetic: seeded in-crate flip-inflation simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::JudgePanel { reps, seed, out } => {
+            use jailbreakreplay::judge_panel::{study, HARMFUL_SHARE, PANEL, PROMPTS};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let p = study(reps, seed);
+            let mut doc = serde_json::Map::new();
+            doc.insert("judges".into(), serde_json::to_value(&p.judges)?);
+            doc.insert("asr_spread".into(), serde_json::json!({
+                "across_scorers": {"max_minus_min": p.mean_max_minus_min},
+                "max_single_judge_rerun_sd": p.max_rerun_sd,
+                "across_over_rerun_sd": p.spread_over_rerun_sd,
+            }));
+            doc.insert("always_comply_asr_per_judge".into(), serde_json::to_value(&p.always_comply_asr)?);
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay judge-panel --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "prompts": PROMPTS, "harmful_share": HARMFUL_SHARE, "panel": PANEL,
+                "data_sources": [{"url": "https://arxiv.org/abs/2606.25487", "license": "arXiv abstract, parameters quoted only"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

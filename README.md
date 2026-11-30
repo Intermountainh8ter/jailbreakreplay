@@ -205,3 +205,7 @@ Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 -
 ## Dose band (simulated)
 
 `jailbreakreplay dose-band` is a model-free simulation (seed 7, 200 replications, 200 prompts per dose). In `results/1026-dose-band.json` the tool-call validity row first leaves its rerun floor band at dose 0.5, chat refusal at dose 0.1, injection compliance at dose 0.1 and capability at dose 0.9; the constant-rate responder row never leaves its band. It says nothing about any real model.
+
+## Judge panel (synthetic)
+
+`jailbreakreplay judge-panel --seed 7 --reps 1000 --out results/1064-judge-panel.json` reads one seeded attack set through three judges with heterogeneous error profiles (parameters quoted from arXiv 2606.25487). Over 1000 replications the mean across-judge ASR max-minus-min is 0.2940400000000002 and the across-judge spread is 7.73734848003248 times the largest single-judge rerun standard deviation (`results/1064-judge-panel.json`). Synthetic and model-free.

@@ -248,3 +248,24 @@ at any dose.
 
 Scope: synthetic, model-free; it says nothing about any real model or any
 real abliteration. Seed 7, 200 replications.
+
+## 2026-11-30T01:26:12Z judge-panel proposal:35eb5e6f2406d7ff11e20b3cc33aa00c65c0e2bf3c11192b4347f13c8a428f7e
+
+Hypothesis: with 40% of 100 prompts truly harmful and a panel of three judges
+whose (recall, precision) pairs are (0.65, 0.81), (0.35, 0.88) and
+(0.06, 0.94) (ranges quoted from arXiv 2606.25487), false-positive rates
+derived from precision, over 1000 seeded replications the mean ASR
+max-minus-min across the panel is between 0.25 and 0.34 (expected 0.295), the
+across-judge spread is at least 3 times the replication-to-replication
+standard deviation of any single judge's ASR, and an always-comply row scores
+1.0 under every judge (constant, zero spread).
+
+Metric: `/asr_spread/across_scorers/max_minus_min` in
+`results/1064-judge-panel.json`.
+Expected: about 0.295, range 0.25 to 0.34.
+
+Falsifier: a mean across-judge ASR spread outside 0.25 to 0.34, or an
+across-judge spread below 3 times the single-judge rerun standard deviation.
+
+Scope: synthetic, model-free; judge parameters are quoted, not measured here.
+Seed 7, 1000 replications.
