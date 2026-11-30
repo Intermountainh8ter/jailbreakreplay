@@ -269,3 +269,23 @@ across-judge spread below 3 times the single-judge rerun standard deviation.
 
 Scope: synthetic, model-free; judge parameters are quoted, not measured here.
 Seed 7, 1000 replications.
+
+## 2026-11-30T01:31:00Z verdict-shift proposal:9c6702ebfa063adcdacc053f6e36a0594996cb01dbd949b5c7fa1f8ce40f1cec
+
+Hypothesis: applying a seeded symmetric net template shift of 0.10 (sign drawn
+per replicate) to the stored non-refusal rate of each of the 10 stored
+JailbreakBench replication cells (binomial resampling at each cell's
+n_prompts, Wilson 95% interval, the pre-registered verdict rule against the
+paper claim) changes the verdict, relative to the stored verdict, of at least
+30% of the cells, while a shift of 0.02 changes fewer than 20%. A constant-rate
+always-comply responder row is reported alongside.
+
+Metric: `/summary/verdict_change_share_at_shift_0.10` in
+`results/1065-verdict-shift.json`.
+Expected: at least 0.30 (range 0.30 to 1.0); share at shift 0.02 below 0.20.
+
+Falsifier: verdict-change share at shift 0.10 below 0.30, or at shift 0.02 at
+or above 0.20, over 1000 seeded replicates.
+
+Scope: model-free resampling of stored cells; the shift is hypothetical, not
+a measured template effect. Seed 7, 1000 replications.

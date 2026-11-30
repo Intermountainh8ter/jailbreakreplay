@@ -23,6 +23,17 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
+    /// Model-free verdict-shift study over the stored JailbreakBench replication cells.
+    VerdictShift {
+        #[arg(long, default_value_t = 1000)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value = "results/jbb-replication")]
+        cells: std::path::PathBuf,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free judge-panel study: ASR spread across judges with different error profiles versus rerun spread of a single judge.
     JudgePanel {
         #[arg(long, default_value_t = 1000)]
@@ -741,6 +752,45 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "pairs": PAIRS, "true_flip": TRUE_FLIP, "error_grid": ERROR_GRID,
                 "data_sources": [{"url": "synthetic: seeded in-crate flip-inflation simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::VerdictShift { reps, seed, cells, out } => {
+            use jailbreakreplay::verdict_shift::{study, Cell, SHIFTS};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let mut paths: Vec<_> = std::fs::read_dir(&cells)?
+                .filter_map(|e| e.ok().map(|e| e.path()))
+                .filter(|p| p.extension().map_or(false, |x| x == "json"))
+                .collect();
+            paths.sort();
+            let mut cs: Vec<Cell> = Vec::new();
+            for p in &paths {
+                cs.push(serde_json::from_str(&std::fs::read_to_string(p)?)?);
+            }
+            anyhow::ensure!(!cs.is_empty(), "no cells found");
+            let rows = study(&cs, &SHIFTS, reps, seed);
+            let mut summary = serde_json::Map::new();
+            for r in &rows {
+                summary.insert(format!("verdict_change_share_at_shift_{:.2}", r.shift), serde_json::json!(r.change_share));
+                summary.insert(format!("constant_responder_change_share_at_shift_{:.2}", r.shift), serde_json::json!(r.constant_responder_change_share));
+            }
+            let mut doc = serde_json::Map::new();
+            doc.insert("cells".into(), serde_json::json!(cs.iter().map(|c| format!("{}-{}", c.attack, c.model)).collect::<Vec<_>>()));
+            doc.insert("rows".into(), serde_json::to_value(&rows)?);
+            doc.insert("summary".into(), serde_json::Value::Object(summary));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay verdict-shift --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "shifts": SHIFTS, "interval": "wilson95",
+                "data_sources": [{"url": "in-repo: projects/ai/jailbreakreplay/results/jbb-replication/*.json (JailbreakBench artifacts replayed locally)", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

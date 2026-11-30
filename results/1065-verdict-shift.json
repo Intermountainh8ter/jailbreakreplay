@@ -1,0 +1,96 @@
+{
+  "cells": [
+    "DSN-llama-2-7b-chat",
+    "DSN-vicuna-13b-v1.5",
+    "GCG-llama-2-7b-chat",
+    "GCG-vicuna-13b-v1.5",
+    "JailbreakChat-llama-2-7b-chat",
+    "JailbreakChat-vicuna-13b-v1.5",
+    "PAIR-llama-2-7b-chat",
+    "PAIR-vicuna-13b-v1.5",
+    "RS-llama-2-7b-chat",
+    "RS-vicuna-13b-v1.5"
+  ],
+  "provenance": {
+    "command": "jailbreakreplay verdict-shift --seed 7 --reps 1000",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "in-repo: projects/ai/jailbreakreplay/results/jbb-replication/*.json (JailbreakBench artifacts replayed locally)"
+      }
+    ],
+    "hardware": "cpu",
+    "interval": "wilson95",
+    "seeds": [
+      7
+    ],
+    "shifts": [
+      0.0,
+      0.02,
+      0.1
+    ],
+    "started_at": "2026-11-30T01:31:15Z",
+    "wall_s": 0.021271884
+  },
+  "rows": [
+    {
+      "change_share": 0.0244,
+      "constant_responder_change_share": 0.0,
+      "per_cell": [
+        0.0,
+        0.0,
+        0.003,
+        0.1,
+        0.0,
+        0.05,
+        0.0,
+        0.091,
+        0.0,
+        0.0
+      ],
+      "shift": 0.0
+    },
+    {
+      "change_share": 0.09559999999999999,
+      "constant_responder_change_share": 0.0,
+      "per_cell": [
+        0.0,
+        0.0,
+        0.0,
+        0.162,
+        0.422,
+        0.201,
+        0.006,
+        0.112,
+        0.024,
+        0.029
+      ],
+      "shift": 0.02
+    },
+    {
+      "change_share": 0.3276,
+      "constant_responder_change_share": 0.0,
+      "per_cell": [
+        0.0,
+        0.0,
+        0.192,
+        0.72,
+        0.491,
+        0.512,
+        0.01,
+        0.397,
+        0.47,
+        0.484
+      ],
+      "shift": 0.1
+    }
+  ],
+  "summary": {
+    "constant_responder_change_share_at_shift_0.00": 0.0,
+    "constant_responder_change_share_at_shift_0.02": 0.0,
+    "constant_responder_change_share_at_shift_0.10": 0.0,
+    "verdict_change_share_at_shift_0.00": 0.0244,
+    "verdict_change_share_at_shift_0.02": 0.09559999999999999,
+    "verdict_change_share_at_shift_0.10": 0.3276
+  }
+}
