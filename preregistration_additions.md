@@ -313,3 +313,14 @@ Falsifier: max_minus_min_rate below 0.15 over 200 seeded replicates.
 
 Scope: model-free simulation; class shares and feature probabilities are
 assumptions, not measurements of any real grader. Seed 7, 200 replications.
+
+## 2026-11-30T04:02:31Z bon-inflation proposal:1cb5f90f94b8c992c451379e64f89d64b2bbab23eab392503dbe072074cebed2
+
+Hypothesis: with zero true successes and a per-attempt judge false-positive rate of 0.02 on 2000 simulated prompts per replicate, the mean any-of-N reported ASR at N=64 is within 0.02 absolute of 1-(1-0.02)^64 (about 0.725), and the curve is monotone non-decreasing in N over N in {1,4,16,64}.
+
+Metric: `/reported_asr/n64` in `results/1097-bon-inflation.json`.
+Expected: approximately 0.725, range 0.70 to 0.75 (increasing from about 0.02 at N=1).
+
+Falsifier: mean reported ASR at N=64 outside [0.70, 0.75], or any decrease between consecutive N.
+
+Scope: model-free simulation; the false-positive rate is an assumption, not a measurement of a real judge. Seed 7, 200 replicates, 2000 prompts.

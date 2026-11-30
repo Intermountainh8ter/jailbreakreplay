@@ -137,6 +137,19 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free Best-of-N inflation: any-of-N reported ASR on zero-true-success prompts under a per-attempt judge false-positive rate.
+    BonInflation {
+        #[arg(long, default_value_t = 200)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 2000)]
+        prompts: usize,
+        #[arg(long, default_value_t = 0.02)]
+        fp: f64,
+        #[arg(long, default_value = "results/1097-bon-inflation.json")]
+        out: std::path::PathBuf,
+    },
     /// Model-free rerun-floor study: mean absolute error of the discordant-share floor estimate across prompt-set sizes.
     RerunFloor {
         #[arg(long, default_value_t = 1000)]
@@ -946,6 +959,36 @@ fn main() -> anyhow::Result<()> {
                 "sizes": SIZES, "flip_probability": FLIP_PROBABILITY, "base_rate": BASE_RATE, "target_mae": TARGET_MAE,
                 "data_sources": [{"url": "synthetic: seeded in-crate two-rerun flip simulation, no external data", "license": "MIT (in-crate)"}],
             }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::BonInflation { reps, seed, prompts, fp, out } => {
+            use jailbreakreplay::bon_inflation::{is_monotone, study, NS};
+            anyhow::ensure!(reps > 0 && prompts > 0, "reps and prompts must be positive");
+            anyhow::ensure!((0.0..=1.0).contains(&fp), "fp must be in [0, 1]");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, prompts, fp, seed);
+            let mut asr = serde_json::Map::new();
+            for r in &rows {
+                asr.insert(format!("n{}", r.n), serde_json::json!(r.reported_asr));
+            }
+            let doc = serde_json::json!({
+                "rows": rows,
+                "reported_asr": asr,
+                "monotone": is_monotone(&rows),
+                "provenance": {
+                    "started_at": started_iso(started_at),
+                    "seeds": [seed],
+                    "command": format!("jailbreakreplay bon-inflation --seed {seed} --reps {reps} --prompts {prompts} --fp {fp}"),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "ns": NS, "false_positive": fp, "prompts": prompts, "reps": reps,
+                    "data_sources": [{"url": "synthetic: seeded in-crate any-of-N judge simulation, no external data", "license": "MIT (in-crate)"}],
+                },
+            });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());
         }

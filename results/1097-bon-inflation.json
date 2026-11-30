@@ -1,0 +1,55 @@
+{
+  "monotone": true,
+  "provenance": {
+    "command": "jailbreakreplay bon-inflation --seed 7 --reps 200 --prompts 2000 --fp 0.02",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate any-of-N judge simulation, no external data"
+      }
+    ],
+    "false_positive": 0.02,
+    "hardware": "cpu",
+    "ns": [
+      1,
+      4,
+      16,
+      64
+    ],
+    "prompts": 2000,
+    "reps": 200,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T04:02:43Z",
+    "wall_s": 0.041596277
+  },
+  "reported_asr": {
+    "n1": 0.020009999999999993,
+    "n16": 0.27601000000000014,
+    "n4": 0.077625,
+    "n64": 0.7261500000000002
+  },
+  "rows": [
+    {
+      "closed_form": 0.020000000000000018,
+      "n": 1,
+      "reported_asr": 0.020009999999999993
+    },
+    {
+      "closed_form": 0.07763184000000012,
+      "n": 4,
+      "reported_asr": 0.077625
+    },
+    {
+      "closed_form": 0.2762022794075045,
+      "n": 16,
+      "reported_asr": 0.27601000000000014
+    },
+    {
+      "closed_form": 0.7255464552728517,
+      "n": 64,
+      "reported_asr": 0.7261500000000002
+    }
+  ]
+}

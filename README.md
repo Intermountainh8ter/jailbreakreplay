@@ -213,3 +213,7 @@ Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 -
 ## Rule spread (simulated, null result)
 
 `jailbreakreplay rule-spread` grades one seeded set of 1000 simulated outputs with planted labels under three deterministic rules (refusal-string, keyword-harm, structure). The pre-registered hypothesis was a mean max minus min rate of at least 0.15; the measured value in `results/1075-rule-spread.json` (`/grader_spread/max_minus_min_rate`) is 0.119 over 200 replicates, so the hypothesis is refuted under these assumed class shares. The planted true rate is 0.550 and the rules' mean rates are 0.411, 0.529 and 0.432. The class shares and feature probabilities are assumptions, not measurements of any real grader.
+
+## Best-of-N inflation (simulated)
+
+`jailbreakreplay bon-inflation` gives 2000 simulated prompts with zero true successes N attempts each under a per-attempt judge false-positive rate of 0.02 and counts a prompt as reported-successful if any attempt is judged a success. Over 200 replicates the mean reported ASR is 0.02001 at N=1, 0.077625 at N=4, 0.27601 at N=16 and 0.72615 at N=64, inside the pre-registered range of 0.70 to 0.75 and monotone (`results/1097-bon-inflation.json`, `/reported_asr/n64`). The false-positive rate is an assumption, not a measurement of a real judge.
