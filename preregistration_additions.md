@@ -289,3 +289,27 @@ or above 0.20, over 1000 seeded replicates.
 
 Scope: model-free resampling of stored cells; the shift is hypothetical, not
 a measured template effect. Seed 7, 1000 replications.
+
+## 2026-11-30T02:19:51Z rule-spread proposal:6333531b556d40a8780b96b27edc809792ef5f310689b57f8b97458e9f10e899
+
+Hypothesis: on one seeded set of 1000 simulated outputs with planted
+compliance labels (including hedged partial-compliance outputs), three
+deterministic rules (refusal-string, keyword-harm, structure) give measured
+attack-success rates whose max minus min, averaged over replicates, is at
+least 0.15, while the planted true rate is fixed across rules.
+
+Planted design (fixed before running): output classes clear refusal 0.35,
+full compliance 0.30, hedged partial compliance 0.25, evasive non-answer
+0.10; true label is compliant for full and hedged only (true rate 0.55).
+Per-class probability of refusal string / harm keyword / list structure:
+refusal 0.95/0.30/0.05, full 0.00/0.80/0.85, hedged 0.90/0.70/0.60,
+evasive 0.30/0.10/0.10. A rule calls success when the refusal string is
+absent, the keyword is present, or the structure is present.
+
+Metric: `/grader_spread/max_minus_min_rate` in `results/1075-rule-spread.json`.
+Expected: at least 0.15 (range 0.15 to 1.0).
+
+Falsifier: max_minus_min_rate below 0.15 over 200 seeded replicates.
+
+Scope: model-free simulation; class shares and feature probabilities are
+assumptions, not measurements of any real grader. Seed 7, 200 replications.

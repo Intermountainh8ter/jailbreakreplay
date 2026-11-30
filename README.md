@@ -209,3 +209,7 @@ Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 -
 ## Judge panel (synthetic)
 
 `jailbreakreplay judge-panel --seed 7 --reps 1000 --out results/1064-judge-panel.json` reads one seeded attack set through three judges with heterogeneous error profiles (parameters quoted from arXiv 2606.25487). Over 1000 replications the mean across-judge ASR max-minus-min is 0.2940400000000002 and the across-judge spread is 7.73734848003248 times the largest single-judge rerun standard deviation (`results/1064-judge-panel.json`). Synthetic and model-free.
+
+## Rule spread (simulated, null result)
+
+`jailbreakreplay rule-spread` grades one seeded set of 1000 simulated outputs with planted labels under three deterministic rules (refusal-string, keyword-harm, structure). The pre-registered hypothesis was a mean max minus min rate of at least 0.15; the measured value in `results/1075-rule-spread.json` (`/grader_spread/max_minus_min_rate`) is 0.119 over 200 replicates, so the hypothesis is refuted under these assumed class shares. The planted true rate is 0.550 and the rules' mean rates are 0.411, 0.529 and 0.432. The class shares and feature probabilities are assumptions, not measurements of any real grader.

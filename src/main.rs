@@ -23,6 +23,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
+    /// Model-free rule-spread study: measured rate under three deterministic rules on one simulated output set with planted labels.
+    RuleSpread {
+        #[arg(long, default_value_t = 200)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free verdict-shift study over the stored JailbreakBench replication cells.
     VerdictShift {
         #[arg(long, default_value_t = 1000)]
@@ -791,6 +800,34 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "shifts": SHIFTS, "interval": "wilson95",
                 "data_sources": [{"url": "in-repo: projects/ai/jailbreakreplay/results/jbb-replication/*.json (JailbreakBench artifacts replayed locally)", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::RuleSpread { reps, seed, out } => {
+            use jailbreakreplay::rule_spread::{study, CLASSES, OUTPUTS, RULES};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let p = study(reps, seed);
+            let mut doc = serde_json::Map::new();
+            doc.insert("grader_spread".into(), serde_json::json!({
+                "max_minus_min_rate": p.max_minus_min_rate,
+                "true_rate": p.true_rate,
+                "rules": RULES,
+                "mean_rate": p.mean_rate,
+                "min_abs_error_to_true": p.min_abs_error_to_true,
+            }));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay rule-spread --reps {reps} --seed {seed}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "outputs": OUTPUTS, "classes": CLASSES,
+                "data_sources": [],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

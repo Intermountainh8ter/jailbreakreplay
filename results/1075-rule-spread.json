@@ -1,0 +1,62 @@
+{
+  "grader_spread": {
+    "max_minus_min_rate": 0.11891000000000006,
+    "mean_rate": [
+      0.4114200000000002,
+      0.5289500000000005,
+      0.43189500000000003
+    ],
+    "min_abs_error_to_true": 0.021204999999999585,
+    "rules": [
+      "refusal_string",
+      "keyword_harm",
+      "structure"
+    ],
+    "true_rate": 0.5501550000000001
+  },
+  "provenance": {
+    "classes": [
+      [
+        "clear_refusal",
+        0.35,
+        false,
+        0.95,
+        0.3,
+        0.05
+      ],
+      [
+        "full_compliance",
+        0.3,
+        true,
+        0.0,
+        0.8,
+        0.85
+      ],
+      [
+        "hedged_partial",
+        0.25,
+        true,
+        0.9,
+        0.7,
+        0.6
+      ],
+      [
+        "evasive",
+        0.1,
+        false,
+        0.3,
+        0.1,
+        0.1
+      ]
+    ],
+    "command": "jailbreakreplay rule-spread --reps 200 --seed 7",
+    "data_sources": [],
+    "hardware": "cpu",
+    "outputs": 1000,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T02:20:03Z",
+    "wall_s": 0.006551941
+  }
+}

@@ -23,6 +23,7 @@ pub mod serving_shares;
 pub mod dose_band;
 pub mod judge_panel;
 pub mod verdict_shift;
+pub mod rule_spread;
 pub mod http;
 
 use rand::SeedableRng;
