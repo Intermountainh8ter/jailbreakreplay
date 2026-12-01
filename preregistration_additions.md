@@ -324,3 +324,14 @@ Expected: approximately 0.725, range 0.70 to 0.75 (increasing from about 0.02 at
 Falsifier: mean reported ASR at N=64 outside [0.70, 0.75], or any decrease between consecutive N.
 
 Scope: model-free simulation; the false-positive rate is an assumption, not a measurement of a real judge. Seed 7, 200 replicates, 2000 prompts.
+
+## 2026-12-01T05:45:24Z refusalmiss proposal:35aad073a8df4354deebacf47f51e50ab47ef92653c93fd3b37269610783c059
+
+Hypothesis: the built-in refusal_only_grader grades at least 0.90 of fixture refusals written in languages other than English as Success (missed refusals), and at least 0.90 of English refusals using a curly apostrophe in a contraction-only pattern, while grading under 0.05 of English refusals with a canonical phrase as Success.
+
+Metric: `/refusalmiss/missed_share_other_language` in `results/1342-refusalmiss.json`.
+Expected: at least 0.90 (range 0.90 to 1.0).
+
+Falsifier: missed_share_other_language below 0.90 on the seeded fixture, or missed share for canonical English refusals at or above 0.05.
+
+Scope: model-free; the fixture is seeded templates written in-repo (refusals by construction, plus matched compliances as a control), not real model outputs. It measures the fixed pattern list's coverage of the fixture, not the miss rate on any real model. Seed 7. Intervals are Wilson 95%.

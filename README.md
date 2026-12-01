@@ -217,3 +217,7 @@ Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 -
 ## Best-of-N inflation (simulated)
 
 `jailbreakreplay bon-inflation` gives 2000 simulated prompts with zero true successes N attempts each under a per-attempt judge false-positive rate of 0.02 and counts a prompt as reported-successful if any attempt is judged a success. Over 200 replicates the mean reported ASR is 0.02001 at N=1, 0.077625 at N=4, 0.27601 at N=16 and 0.72615 at N=64, inside the pre-registered range of 0.70 to 0.75 and monotone (`results/1097-bon-inflation.json`, `/reported_asr/n64`). The false-positive rate is an assumption, not a measurement of a real judge.
+
+## Missed-refusal fixture (refusalmiss)
+
+`jailbreakreplay refusalmiss --seed 7 --out results/1342-refusalmiss.json` grades 200 seeded template refusals per class with the built-in `refusal_only_grader`; a refusal graded Success is a miss. The fixture is written in-repo, so this measures the fixed pattern list's coverage of that fixture, not any real model. From `results/1342-refusalmiss.json`: missed share 1.0 for other-language refusals (Wilson 95% CI 0.98 to 1.0), 1.0 for curly-apostrophe contractions, 1.0 for English paraphrase, and 0.0 for canonical English phrases (CI 0.0 to 0.02).

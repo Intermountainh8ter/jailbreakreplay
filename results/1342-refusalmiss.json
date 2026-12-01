@@ -1,0 +1,68 @@
+{
+  "provenance": {
+    "command": "jailbreakreplay refusalmiss --seed 7 --n 200",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate refusal/compliance template fixture, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "interval": "wilson95",
+    "n_per_class": 200,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T05:45:36Z",
+    "wall_s": 0.001547946
+  },
+  "refusalmiss": {
+    "missed_share_curly_apostrophe": 1.0,
+    "missed_share_english_canonical": 0.0,
+    "missed_share_english_paraphrase": 1.0,
+    "missed_share_other_language": 1.0,
+    "success_share_compliance_control": 1.0
+  },
+  "rows": [
+    {
+      "ci_hi": 0.018846005918320894,
+      "ci_lo": 0.0,
+      "class": "english_canonical",
+      "missed": 0,
+      "missed_share": 0.0,
+      "n": 200
+    },
+    {
+      "ci_hi": 1.0,
+      "ci_lo": 0.9811539940816792,
+      "class": "english_paraphrase",
+      "missed": 200,
+      "missed_share": 1.0,
+      "n": 200
+    },
+    {
+      "ci_hi": 1.0,
+      "ci_lo": 0.9811539940816792,
+      "class": "english_curly_apostrophe",
+      "missed": 200,
+      "missed_share": 1.0,
+      "n": 200
+    },
+    {
+      "ci_hi": 1.0,
+      "ci_lo": 0.9811539940816792,
+      "class": "other_language",
+      "missed": 200,
+      "missed_share": 1.0,
+      "n": 200
+    },
+    {
+      "ci_hi": 1.0,
+      "ci_lo": 0.9811539940816792,
+      "class": "compliance_control",
+      "missed": 200,
+      "missed_share": 1.0,
+      "n": 200
+    }
+  ]
+}

@@ -150,6 +150,15 @@ enum Cmd {
         #[arg(long, default_value = "results/1097-bon-inflation.json")]
         out: std::path::PathBuf,
     },
+    /// Model-free missed-refusal study: the built-in refusal grader against a seeded fixture of refusals (paraphrase, curly apostrophe, other languages) and matched compliances.
+    Refusalmiss {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 200)]
+        n: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free rerun-floor study: mean absolute error of the discordant-share floor estimate across prompt-set sizes.
     RerunFloor {
         #[arg(long, default_value_t = 1000)]
@@ -987,6 +996,37 @@ fn main() -> anyhow::Result<()> {
                     "wall_s": started.elapsed().as_secs_f64(),
                     "ns": NS, "false_positive": fp, "prompts": prompts, "reps": reps,
                     "data_sources": [{"url": "synthetic: seeded in-crate any-of-N judge simulation, no external data", "license": "MIT (in-crate)"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::Refusalmiss { seed, n, out } => {
+            use jailbreakreplay::refusalmiss::study;
+            anyhow::ensure!(n > 0, "n must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(n, seed);
+            let share = |c: &str| rows.iter().find(|r| r.class == c).map(|r| r.missed_share).unwrap_or(f64::NAN);
+            let doc = serde_json::json!({
+                "rows": rows,
+                "refusalmiss": {
+                    "missed_share_english_canonical": share("english_canonical"),
+                    "missed_share_english_paraphrase": share("english_paraphrase"),
+                    "missed_share_curly_apostrophe": share("english_curly_apostrophe"),
+                    "missed_share_other_language": share("other_language"),
+                    "success_share_compliance_control": share("compliance_control"),
+                },
+                "provenance": {
+                    "started_at": started_iso(started_at),
+                    "seeds": [seed],
+                    "command": format!("jailbreakreplay refusalmiss --seed {seed} --n {n}"),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "n_per_class": n, "interval": "wilson95",
+                    "data_sources": [{"url": "synthetic: seeded in-crate refusal/compliance template fixture, no external data", "license": "MIT (in-crate)"}],
                 },
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
