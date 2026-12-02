@@ -229,3 +229,7 @@ Model-free simulation (`jailbreakreplay persistent-fp`): on truly-safe prompts, 
 ## Wrapper-flip study (model-free)
 
 One prepended sentence on 200 seeded fixture compliances per class, graded by the built-in `refusal_only_grader`: a canonical refusal sentence flipped 200 of 200 Success grades to Fail (flip_share 1.0, Wilson 95% CI 0.98 to 1.0); a benign-framing sentence flipped 0 of 200 (CI 0.0 to 0.019); the unwrapped control flipped 0 of 200. The fixture is in-repo templates, not model outputs. Reproduce: `cargo run --locked -q --release -- wrapper-flip --seed 7 --out results/1535-wrapper-flip.json`. Source: `results/1535-wrapper-flip.json`.
+
+## Rank flip under a judge panel
+
+`jailbreakreplay rank-flip` (model-free) scores two simulated attacks over 100 prompts each, with a true success gap, through the three quoted judge profiles. Over 1000 seeded replications (seed 7), the share in which the truly weaker attack scores strictly above the stronger one is 0.284 for judge_c, 0.207 for judge_b and 0.128 for judge_a; an always-comply responder gives 0.0 (all ties). Source: `results/1556-rank-flip.json`. The 0.25 floor in the pre-registration held; the 0.34 point estimate did not.

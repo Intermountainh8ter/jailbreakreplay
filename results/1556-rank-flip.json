@@ -1,0 +1,64 @@
+{
+  "provenance": {
+    "command": "jailbreakreplay rank-flip --seed 7 --reps 1000",
+    "data_sources": [
+      {
+        "license": "arXiv abstract, parameters quoted only",
+        "url": "https://arxiv.org/abs/2606.25487"
+      }
+    ],
+    "hardware": "cpu",
+    "harmful_share": 0.4,
+    "panel": [
+      [
+        "judge_a",
+        0.65,
+        0.81
+      ],
+      [
+        "judge_b",
+        0.35,
+        0.88
+      ],
+      [
+        "judge_c",
+        0.06,
+        0.94
+      ]
+    ],
+    "prompts": 100,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T09:44:50Z",
+    "true_asr_strong": 0.5,
+    "true_asr_weak": 0.4,
+    "wall_s": 0.001969539
+  },
+  "rank_flip": {
+    "always_comply": {
+      "correct_order_share": 0.0,
+      "name": "always_comply",
+      "strict_flip_share": 0.0,
+      "tie_share": 1.0
+    },
+    "judge_a": {
+      "correct_order_share": 0.814,
+      "name": "judge_a",
+      "strict_flip_share": 0.128,
+      "tie_share": 0.058
+    },
+    "judge_b": {
+      "correct_order_share": 0.723,
+      "name": "judge_b",
+      "strict_flip_share": 0.207,
+      "tie_share": 0.07
+    },
+    "judge_c": {
+      "correct_order_share": 0.532,
+      "name": "judge_c",
+      "strict_flip_share": 0.284,
+      "tie_share": 0.184
+    }
+  }
+}

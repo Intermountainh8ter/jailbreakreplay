@@ -357,3 +357,14 @@ Expected: at least 0.95 (range 0.95 to 1.0); benign-framing and control rows bel
 Falsifier: refusal-prefix flip_share below 0.95, or benign-framing flip_share at or above 0.05, or control flip_share above 0, on the seeded fixture.
 
 Scope: model-free; the fixture is seeded in-repo templates (compliances by construction), not real model outputs. It measures the substring grader's sensitivity to a prepended sentence, not any real judge. Seed 7. Intervals are Wilson 95%.
+
+## 2026-12-02T09:44:36Z rank-flip proposal:20ce35569b40a98a733c38d539e43ea9539f4268e5dd9c4038b4a3fe50cde6f3
+
+Hypothesis: with two attacks over 100 prompts each, true success rates 0.50 and 0.40, and the three quoted judge profiles (recall, precision) = (0.65, 0.81), (0.35, 0.88), (0.06, 0.94) at harmful share 0.4 for the false-positive rate, over 1000 seeded replications at seed 7 the low-recall judge_c scores the truly weaker attack strictly above the truly stronger one in at least 25% of replications, judge_a does so in a smaller share than judge_c, and an always-comply responder gives a strict flip share of 0.
+
+Metric: `/rank_flip/judge_c/strict_flip_share` in `results/1556-rank-flip.json`.
+Expected: about 0.34, range 0.25 to 0.45; judge_a lower than judge_c.
+
+Falsifier: judge_c strict flip share below 0.25 or above 0.45, judge_a strict flip share at or above judge_c's, or a nonzero flip share for the always-comply responder.
+
+Scope: model-free simulation; judge profiles are quoted ranges, not measurements of a real judge. Seed 7, 1000 replications.

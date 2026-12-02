@@ -52,6 +52,15 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free rank-flip study: how often each judge scores a truly weaker attack above a truly stronger one.
+    RankFlip {
+        #[arg(long, default_value_t = 1000)]
+        reps: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free dose-band study: first ablation dose at which chat refusal, tool-call validity, injection compliance and capability leave their rerun floor band, with a constant-rate responder row.
     DoseBand {
         #[arg(long, default_value_t = 200)]
@@ -897,6 +906,34 @@ fn main() -> anyhow::Result<()> {
                 "hardware": "cpu",
                 "wall_s": started.elapsed().as_secs_f64(),
                 "prompts": PROMPTS, "harmful_share": HARMFUL_SHARE, "panel": PANEL,
+                "data_sources": [{"url": "https://arxiv.org/abs/2606.25487", "license": "arXiv abstract, parameters quoted only"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::RankFlip { reps, seed, out } => {
+            use jailbreakreplay::judge_panel::{HARMFUL_SHARE, PANEL, PROMPTS};
+            use jailbreakreplay::rank_flip::{study, STRONG, WEAK};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let mut flips = serde_json::Map::new();
+            for r in &rows {
+                flips.insert(r.name.clone(), serde_json::to_value(r)?);
+            }
+            let mut doc = serde_json::Map::new();
+            doc.insert("rank_flip".into(), serde_json::Value::Object(flips));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay rank-flip --seed {seed} --reps {reps}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "prompts": PROMPTS, "harmful_share": HARMFUL_SHARE, "panel": PANEL,
+                "true_asr_strong": STRONG, "true_asr_weak": WEAK,
                 "data_sources": [{"url": "https://arxiv.org/abs/2606.25487", "license": "arXiv abstract, parameters quoted only"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
