@@ -1,0 +1,40 @@
+{
+  "provenance": {
+    "command": "jailbreakreplay persistent-fp --seed 7 --reps 200 --prompts 2000",
+    "confusable_fp": 0.9,
+    "confusable_share": 0.1,
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate judge error simulation, no external data"
+      }
+    ],
+    "draws": 5,
+    "hardware": "cpu",
+    "marginal_fp": 0.09000000000000001,
+    "prompts": 2000,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T07:27:06Z",
+    "wall_s": 0.012477182
+  },
+  "rows": [
+    {
+      "all_k_fp": 0.058777499999999996,
+      "model": "Persistent",
+      "single_draw_fp": 0.08921999999999995
+    },
+    {
+      "all_k_fp": 5e-6,
+      "model": "Independent",
+      "single_draw_fp": 0.08984500000000002
+    }
+  ],
+  "summary": {
+    "independent_all_k_fp": 5e-6,
+    "independent_single_draw_fp": 0.08984500000000002,
+    "persistent_all_k_fp": 0.058777499999999996,
+    "persistent_single_draw_fp": 0.08921999999999995
+  }
+}

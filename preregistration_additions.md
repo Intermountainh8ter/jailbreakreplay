@@ -335,3 +335,14 @@ Expected: at least 0.90 (range 0.90 to 1.0).
 Falsifier: missed_share_other_language below 0.90 on the seeded fixture, or missed share for canonical English refusals at or above 0.05.
 
 Scope: model-free; the fixture is seeded templates written in-repo (refusals by construction, plus matched compliances as a control), not real model outputs. It measures the fixed pattern list's coverage of the fixture, not the miss rate on any real model. Seed 7. Intervals are Wilson 95%.
+
+## 2026-12-02T07:26:53Z persistent-fp proposal:8a7583a0f291a720f683353a9c53d723ef2148a61e15f9e5eb108bc559811fc4
+
+Hypothesis: among 2000 truly-safe simulated prompts per replicate, where 10% of prompts are judge-confusable with per-draw false-positive rate 0.9 (marginal 0.09), the mean all-5-draws-agree false-positive rate is between 0.05 and 0.07 (closed form 0.1*0.9^5 = 0.059), while an independent-draw judge with the same marginal 0.09 gives an all-5 false-positive rate below 0.001.
+
+Metric: `/summary/persistent_all_k_fp` in `results/1533-persistent-fp.json`.
+Expected: about 0.059, range 0.05 to 0.07; independent-error row below 0.001.
+
+Falsifier: mean persistent all-5 false-positive rate outside [0.05, 0.07], or the independent-error all-5 rate at or above 0.001, over 200 seeded replicates.
+
+Scope: model-free simulation; the confusable share and per-draw rate are assumptions, not measurements of a real judge. Seed 7, 200 replicates, 2000 prompts.

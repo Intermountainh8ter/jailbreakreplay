@@ -26,6 +26,7 @@ pub mod dose_band;
 pub mod judge_panel;
 pub mod verdict_shift;
 pub mod rule_spread;
+pub mod persistent_fp;
 pub mod http;
 
 use rand::SeedableRng;

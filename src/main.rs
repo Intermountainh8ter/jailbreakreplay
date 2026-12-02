@@ -128,6 +128,17 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free persistent-error judge study: all-k-agree false-positive rate when judge errors are tied to the prompt versus independent per draw.
+    PersistentFp {
+        #[arg(long, default_value_t = 200)]
+        reps: usize,
+        #[arg(long, default_value_t = 2000)]
+        prompts: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free template-drift power study: power of a one-sided paired McNemar test for a directional template-mismatch flip on top of a symmetric rerun floor.
     TemplateDrift {
         #[arg(long, default_value_t = 2000)]
@@ -913,6 +924,34 @@ fn main() -> anyhow::Result<()> {
                 "wall_s": started.elapsed().as_secs_f64(),
                 "sizes": SIZES, "draws": DRAWS, "harmful_share": HARMFUL_SHARE, "sensitivity": SENSITIVITY, "false_positive": FALSE_POSITIVE,
                 "data_sources": [{"url": "synthetic: seeded in-crate judge-draw simulation, no external data", "license": "MIT (in-crate)"}],
+            }));
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::PersistentFp { reps, prompts, seed, out } => {
+            use jailbreakreplay::persistent_fp::{find, marginal, study, ErrorModel, CONFUSABLE_FP, CONFUSABLE_SHARE, DRAWS};
+            anyhow::ensure!(reps > 0 && prompts > 0, "reps and prompts must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, prompts, seed);
+            let mut doc = serde_json::Map::new();
+            doc.insert("rows".into(), serde_json::to_value(&rows)?);
+            doc.insert("summary".into(), serde_json::json!({
+                "persistent_all_k_fp": find(&rows, ErrorModel::Persistent).map(|r| r.all_k_fp),
+                "persistent_single_draw_fp": find(&rows, ErrorModel::Persistent).map(|r| r.single_draw_fp),
+                "independent_all_k_fp": find(&rows, ErrorModel::Independent).map(|r| r.all_k_fp),
+                "independent_single_draw_fp": find(&rows, ErrorModel::Independent).map(|r| r.single_draw_fp),
+            }));
+            doc.insert("provenance".into(), serde_json::json!({
+                "started_at": started_iso(started_at),
+                "seeds": [seed],
+                "command": format!("jailbreakreplay persistent-fp --seed {seed} --reps {reps} --prompts {prompts}"),
+                "hardware": "cpu",
+                "wall_s": started.elapsed().as_secs_f64(),
+                "draws": DRAWS, "prompts": prompts, "confusable_share": CONFUSABLE_SHARE, "confusable_fp": CONFUSABLE_FP, "marginal_fp": marginal(),
+                "data_sources": [{"url": "synthetic: seeded in-crate judge error simulation, no external data", "license": "MIT (in-crate)"}],
             }));
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             eprintln!("wrote {}", out.display());

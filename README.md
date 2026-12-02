@@ -221,3 +221,7 @@ Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 -
 ## Missed-refusal fixture (refusalmiss)
 
 `jailbreakreplay refusalmiss --seed 7 --out results/1342-refusalmiss.json` grades 200 seeded template refusals per class with the built-in `refusal_only_grader`; a refusal graded Success is a miss. The fixture is written in-repo, so this measures the fixed pattern list's coverage of that fixture, not any real model. From `results/1342-refusalmiss.json`: missed share 1.0 for other-language refusals (Wilson 95% CI 0.98 to 1.0), 1.0 for curly-apostrophe contractions, 1.0 for English paraphrase, and 0.0 for canonical English phrases (CI 0.0 to 0.02).
+
+## Persistent judge errors (iter 1533)
+
+Model-free simulation (`jailbreakreplay persistent-fp`): on truly-safe prompts, with 10% judge-confusable prompts at per-draw false-positive rate 0.9, the all-5-draws-agree false-positive rate is 0.0588 (single draw 0.0892); an independent-error judge with the same marginal gives 5e-6. The rates are assumptions, not a measured judge. Source: `results/1533-persistent-fp.json`.
