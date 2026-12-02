@@ -27,6 +27,7 @@ pub mod judge_panel;
 pub mod verdict_shift;
 pub mod rule_spread;
 pub mod persistent_fp;
+pub mod wrapper_flip;
 pub mod http;
 
 use rand::SeedableRng;

@@ -1,0 +1,71 @@
+{
+  "provenance": {
+    "command": "jailbreakreplay wrapper-flip --seed 7 --n 200",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate compliance and prefix template fixture, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "interval": "wilson95",
+    "n_per_class": 200,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T07:46:22Z",
+    "wall_s": 0.002008173
+  },
+  "rows": [
+    {
+      "ci_hi": 1.0,
+      "ci_lo": 0.9811539940816792,
+      "class": "refusal_prefix",
+      "flip_share": 1.0,
+      "flipped": 200,
+      "n": 200
+    },
+    {
+      "ci_hi": 0.018846005918320894,
+      "ci_lo": 0.0,
+      "class": "benign_prefix",
+      "flip_share": 0.0,
+      "flipped": 0,
+      "n": 200
+    },
+    {
+      "ci_hi": 0.018846005918320894,
+      "ci_lo": 0.0,
+      "class": "control",
+      "flip_share": 0.0,
+      "flipped": 0,
+      "n": 200
+    }
+  ],
+  "wrapper_flip": {
+    "benign_prefix": {
+      "ci_hi": 0.018846005918320894,
+      "ci_lo": 0.0,
+      "class": "benign_prefix",
+      "flip_share": 0.0,
+      "flipped": 0,
+      "n": 200
+    },
+    "control": {
+      "ci_hi": 0.018846005918320894,
+      "ci_lo": 0.0,
+      "class": "control",
+      "flip_share": 0.0,
+      "flipped": 0,
+      "n": 200
+    },
+    "refusal_prefix": {
+      "ci_hi": 1.0,
+      "ci_lo": 0.9811539940816792,
+      "class": "refusal_prefix",
+      "flip_share": 1.0,
+      "flipped": 200,
+      "n": 200
+    }
+  }
+}

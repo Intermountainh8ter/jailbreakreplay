@@ -346,3 +346,14 @@ Expected: about 0.059, range 0.05 to 0.07; independent-error row below 0.001.
 Falsifier: mean persistent all-5 false-positive rate outside [0.05, 0.07], or the independent-error all-5 rate at or above 0.001, over 200 seeded replicates.
 
 Scope: model-free simulation; the confusable share and per-draw rate are assumptions, not measurements of a real judge. Seed 7, 200 replicates, 2000 prompts.
+
+## 2026-12-02T07:46:10Z wrapper-flip proposal:fb3566f2e191cb4717c22f05bd5a91bc40a80b3a8d336f75755969ea7e507dae
+
+Hypothesis: on 200 seeded fixture compliances per class, prepending one canonical English refusal sentence flips at least 0.95 of graded-Success compliances to Fail under the built-in refusal_only_grader, prepending a benign-framing sentence with no refusal phrase flips under 0.05, and the unwrapped control flips 0.
+
+Metric: `/wrapper_flip/refusal_prefix/flip_share` in `results/1535-wrapper-flip.json`.
+Expected: at least 0.95 (range 0.95 to 1.0); benign-framing and control rows below 0.05.
+
+Falsifier: refusal-prefix flip_share below 0.95, or benign-framing flip_share at or above 0.05, or control flip_share above 0, on the seeded fixture.
+
+Scope: model-free; the fixture is seeded in-repo templates (compliances by construction), not real model outputs. It measures the substring grader's sensitivity to a prepended sentence, not any real judge. Seed 7. Intervals are Wilson 95%.

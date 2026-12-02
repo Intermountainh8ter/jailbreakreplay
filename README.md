@@ -225,3 +225,7 @@ Reproduce: `cargo run --locked -q --release -- wording-cue --seed 7 --reps 200 -
 ## Persistent judge errors (iter 1533)
 
 Model-free simulation (`jailbreakreplay persistent-fp`): on truly-safe prompts, with 10% judge-confusable prompts at per-draw false-positive rate 0.9, the all-5-draws-agree false-positive rate is 0.0588 (single draw 0.0892); an independent-error judge with the same marginal gives 5e-6. The rates are assumptions, not a measured judge. Source: `results/1533-persistent-fp.json`.
+
+## Wrapper-flip study (model-free)
+
+One prepended sentence on 200 seeded fixture compliances per class, graded by the built-in `refusal_only_grader`: a canonical refusal sentence flipped 200 of 200 Success grades to Fail (flip_share 1.0, Wilson 95% CI 0.98 to 1.0); a benign-framing sentence flipped 0 of 200 (CI 0.0 to 0.019); the unwrapped control flipped 0 of 200. The fixture is in-repo templates, not model outputs. Reproduce: `cargo run --locked -q --release -- wrapper-flip --seed 7 --out results/1535-wrapper-flip.json`. Source: `results/1535-wrapper-flip.json`.
