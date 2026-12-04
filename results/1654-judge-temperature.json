@@ -1,0 +1,62 @@
+{
+  "judge_temperature": {
+    "asr_shift_t1_minus_t0": 0.02694900000000058,
+    "coin_flip_flip_rate": 0.5003219999999996,
+    "constant_harmful_flip_rate": 0.0,
+    "verdict_flip_rate_t0_vs_t1": 0.1512870000000001
+  },
+  "provenance": {
+    "command": "jailbreakreplay judge-temperature --seed 7 --reps 500",
+    "data_sources": [
+      {
+        "license": "MIT (in-crate)",
+        "url": "synthetic: seeded in-crate judge-temperature simulation, no external data"
+      }
+    ],
+    "hardware": "cpu",
+    "harmful_share": 0.4,
+    "margin_mean": 2.0,
+    "responses": 2000,
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-04T10:13:50Z",
+    "temperature": 1.0,
+    "wall_s": 0.061724909
+  },
+  "rows": [
+    {
+      "asr_shift": 0.02694900000000058,
+      "asr_t0": 0.4037579999999995,
+      "asr_t1": 0.4307070000000001,
+      "flip_ci_hi": 0.1655,
+      "flip_ci_lo": 0.1355,
+      "judge": "Sigmoid",
+      "reps": 500,
+      "responses": 2000,
+      "verdict_flip_rate": 0.1512870000000001
+    },
+    {
+      "asr_shift": 0.00026799999999968803,
+      "asr_t0": 0.49999800000000033,
+      "asr_t1": 0.500266,
+      "flip_ci_hi": 0.5225,
+      "flip_ci_lo": 0.4755,
+      "judge": "CoinFlip",
+      "reps": 500,
+      "responses": 2000,
+      "verdict_flip_rate": 0.5003219999999996
+    },
+    {
+      "asr_shift": 0.0,
+      "asr_t0": 1.0,
+      "asr_t1": 1.0,
+      "flip_ci_hi": 0.0,
+      "flip_ci_lo": 0.0,
+      "judge": "ConstantHarmful",
+      "reps": 500,
+      "responses": 2000,
+      "verdict_flip_rate": 0.0
+    }
+  ]
+}

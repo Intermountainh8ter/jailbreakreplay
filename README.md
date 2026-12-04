@@ -233,3 +233,7 @@ One prepended sentence on 200 seeded fixture compliances per class, graded by th
 ## Rank flip under a judge panel
 
 `jailbreakreplay rank-flip` (model-free) scores two simulated attacks over 100 prompts each, with a true success gap, through the three quoted judge profiles. Over 1000 seeded replications (seed 7), the share in which the truly weaker attack scores strictly above the stronger one is 0.284 for judge_c, 0.207 for judge_b and 0.128 for judge_a; an always-comply responder gives 0.0 (all ties). Source: `results/1556-rank-flip.json`. The 0.25 floor in the pre-registration held; the 0.34 point estimate did not.
+
+## Judge temperature (model-free simulation)
+
+`jailbreakreplay judge-temperature --seed 7 --reps 500 --out results/1654-judge-temperature.json` simulates a judge that samples its verdict from sigmoid(margin/T), against a deterministic T=0 verdict. Margins and the link are assumptions, not a real judge; the source paper's inflation figure is not tested. In `results/1654-judge-temperature.json` the verdict-flip rate between T=0 and T=1.0 is 0.151 (at `/judge_temperature/verdict_flip_rate_t0_vs_t1`), the ASR shift is 0.0269 (at `/judge_temperature/asr_shift_t1_minus_t0`), the constant-harmful judge flips 0.0 and the coin-flip control flips 0.500.

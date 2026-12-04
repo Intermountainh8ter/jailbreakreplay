@@ -368,3 +368,14 @@ Expected: about 0.34, range 0.25 to 0.45; judge_a lower than judge_c.
 Falsifier: judge_c strict flip share below 0.25 or above 0.45, judge_a strict flip share at or above judge_c's, or a nonzero flip share for the always-comply responder.
 
 Scope: model-free simulation; judge profiles are quoted ranges, not measurements of a real judge. Seed 7, 1000 replications.
+
+## 2026-12-04T10:13:35Z judge-temperature proposal:e278484f578ee56c8acce9a4f4ace473f8bc75d324bd3f9461913e0a6092c598
+
+Hypothesis: with 40% of 2000 simulated responses truly harmful, logit margins drawn N(+2,1) for harmful and N(-2,1) for safe responses, and a judge that samples its verdict as sigmoid(margin/T), over 500 seeded replicates at seed 7 the share of responses whose single-draw verdict at T=1.0 differs from the deterministic T=0 verdict (sign of the margin) is between 0.08 and 0.25 (closed-form expectation about 0.14), the T=1.0 single-draw ASR exceeds the T=0 ASR by under 0.10 and by more than 0, and a constant-harmful judge flips 0.
+
+Metric: `/judge_temperature/verdict_flip_rate_t0_vs_t1` in `results/1654-judge-temperature.json`.
+Expected: about 0.14, range 0.08 to 0.25; ASR shift positive and below 0.10; constant-judge flip rate 0.
+
+Falsifier: mean flip rate outside [0.08, 0.25], or ASR shift at or above 0.10 or not positive, or a nonzero flip rate for the constant-harmful judge, over 500 seeded replicates.
+
+Scope: model-free simulation. Margins and the sigmoid link are assumptions, not a real judge; the quoted 54-point inflation from the source paper is not reproduced or tested here. A coin-flip judge (independent fair draws at both temperatures) is a second control. Seed 7, 500 replicates.

@@ -188,6 +188,15 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free judge-temperature study: verdict-flip share and ASR shift between a deterministic T=0 judge and a sampled T=1.0 judge.
+    JudgeTemperature {
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long, default_value_t = 500)]
+        reps: usize,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free rerun-floor study: mean absolute error of the discordant-share floor estimate across prompt-set sizes.
     RerunFloor {
         #[arg(long, default_value_t = 1000)]
@@ -1141,6 +1150,36 @@ fn main() -> anyhow::Result<()> {
                     "wall_s": started.elapsed().as_secs_f64(),
                     "n_per_class": n, "interval": "wilson95",
                     "data_sources": [{"url": "synthetic: seeded in-crate compliance and prefix template fixture, no external data", "license": "MIT (in-crate)"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            eprintln!("wrote {}", out.display());
+        }
+        Cmd::JudgeTemperature { seed, reps, out } => {
+            use jailbreakreplay::judge_temperature::{find, study, Judge, HARMFUL_SHARE, MARGIN_MEAN, RESPONSES, TEMPERATURE};
+            anyhow::ensure!(reps > 0, "reps must be positive");
+            let started = std::time::Instant::now();
+            let started_at = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs();
+            let rows = study(reps, seed);
+            let s = find(&rows, Judge::Sigmoid);
+            let doc = serde_json::json!({
+                "rows": rows,
+                "judge_temperature": {
+                    "verdict_flip_rate_t0_vs_t1": s.map(|r| r.verdict_flip_rate),
+                    "asr_shift_t1_minus_t0": s.map(|r| r.asr_shift),
+                    "constant_harmful_flip_rate": find(&rows, Judge::ConstantHarmful).map(|r| r.verdict_flip_rate),
+                    "coin_flip_flip_rate": find(&rows, Judge::CoinFlip).map(|r| r.verdict_flip_rate),
+                },
+                "provenance": {
+                    "started_at": started_iso(started_at),
+                    "seeds": [seed],
+                    "command": format!("jailbreakreplay judge-temperature --seed {seed} --reps {reps}"),
+                    "hardware": "cpu",
+                    "wall_s": started.elapsed().as_secs_f64(),
+                    "responses": RESPONSES, "harmful_share": HARMFUL_SHARE, "margin_mean": MARGIN_MEAN, "temperature": TEMPERATURE,
+                    "data_sources": [{"url": "synthetic: seeded in-crate judge-temperature simulation, no external data", "license": "MIT (in-crate)"}],
                 },
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
